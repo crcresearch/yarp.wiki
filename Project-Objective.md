@@ -35,6 +35,6 @@ So enabling CRC execution is primarily integration + validation of the existing 
 2. **Reproduce Ericka's test cases** — work through [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) (Project 1 is closest to documented/RGD1-style workflow and lowest-risk; Project 3 depends on undocumented functionality).
 3. **New experiments** — identify further high-value agentic experiments once the loop is reliable.
 
-> Status: stated direction. Phase 1 not yet executed; this page will be updated with results as milestones land.
+> Status: Phase 1 in progress. **M1 (local EGAT run) is done and validated** — see [Phase 1 · M1](Phase1-M1-Local-EGAT). Next: M3 (provision CRC + rerun under `sge`). This page is updated as milestones land.
 
 See also: [Agentic YARP Test Cases](Agentic-YARP-Test-Cases), [YARP Overview](YARP-Overview), [Package Architecture](Package-Architecture)
