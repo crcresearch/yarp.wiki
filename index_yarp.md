@@ -19,6 +19,7 @@ Catalog of all wiki pages, organized by category.
 - [Lewis Structure Score](Lewis-Structure-Score) — Composite BEM viability score used in Lewis determination and product screening
 
 ## Project
+- [Project Objective](Project-Objective) — North star: LLM runs the YARP workflow (on CRC when needed)
 - [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Three proposed test cases for agentic YARP v3.0
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial/manuscript summarizing the v3.0 workflow (early skeleton)
 

@@ -43,4 +43,6 @@ Depends on functionality the author flags as **undocumented / in-development**: 
 
 All three exercise the agent's ability to run YARP's EGAT→xTB→DFT pipeline at scale and then *reason over the results* to decide next actions (re-characterize, screen, or extend the network) — the defining capability of "agentic" YARP versus scripted YARP.
 
-See also: [YARP Overview](YARP-Overview), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [RGD1 Dataset](RGD1-Dataset-2023), [YAKS](Woulfe-YAKS-2025), [Publications](Publications)
+These test cases are the concrete instances of the broader [Project Objective](Project-Objective) (LLM runs the workflow, on CRC when needed).
+
+See also: [Project Objective](Project-Objective), [YARP Overview](YARP-Overview), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [RGD1 Dataset](RGD1-Dataset-2023), [YAKS](Woulfe-YAKS-2025), [Publications](Publications)
