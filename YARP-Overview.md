@@ -34,4 +34,8 @@ Configuration is a single YAML file passed to `yarp-init`, split into an `initia
 
 YARP delegates heavy quantum-chemistry dependencies to containers, interfacing with both **Docker** (typical on personal machines) and **Apptainer** (HPC, where root is restricted). Most containers are auto-pulled from DockerHub on first use. The **ORCA** container is the notable exception: ORCA's binaries cannot be redistributed, so users download the ORCA tarball themselves and build the container locally (`containers/orca/`). OpenMPI version must match the ORCA version or parallelization breaks.
 
-See also: [Package Architecture](Package-Architecture), [Documentation Build](Documentation-Build)
+## Where the science is published
+
+The functionality above traces to specific papers, cataloged in [Publications](Publications): the method originates in [Zhao & Savoie 2021](Zhao-Savoie-YARP-2021) and [YARP v2.0](Zhao-Savoie-YARP-v2-2022); the EGAT/`egat_rgd1` barrier model is trained on the [RGD1 dataset](RGD1-Dataset-2023); CREST-based TS guessing follows the [conformational-sampling](Zhao-Conformational-Sampling-2022) work; and network analysis is demonstrated in the [glucose-pyrolysis](Zhao-Glucose-Pyrolysis-2023) study.
+
+See also: [Publications](Publications), [Package Architecture](Package-Architecture), [Documentation Build](Documentation-Build)

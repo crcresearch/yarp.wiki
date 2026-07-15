@@ -23,6 +23,11 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 **Tooling**
 - [Documentation Build](Documentation-Build) — Sphinx/AutoAPI doc build in `docs/`
 
+**Publications**
+- [Publications](Publications) — The YARP literature hub (method, applications, dataset, extensions)
+- [Zhao-Savoie-YARP-2021](Zhao-Savoie-YARP-2021) — The original YARP method
+- [RGD1-Dataset-2023](RGD1-Dataset-2023) — The 176,992-reaction TS dataset behind barrier prediction
+
 ## Getting Started
 
 Ask your LLM to ingest key project documents:
