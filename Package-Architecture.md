@@ -36,8 +36,9 @@ Map of the `yarp/` Python package as it exists in source (branch `master`, `setu
 ## Subpackages ↔ papers
 
 - `reaction/conf_sampling/` implements [Conformational Sampling 2022](Zhao-Conformational-Sampling-2022).
-- `reaction/enum.py` / `generate_rxns.py` implement the enumeration of [YARP 2021](Zhao-Savoie-YARP-2021) / [v2.0](Zhao-Savoie-YARP-v2-2022).
+- `reaction/enum.py` / `generate_rxns.py` implement the enumeration of [YARP 2021](Zhao-Savoie-YARP-2021) / [v2.0](Zhao-Savoie-YARP-v2-2022), in [concerted or sequential](Concerted-vs-Sequential-Enumeration) mode.
 - `reaction/ml_barrier.py` (`egat_rgd1`) is trained on the [RGD1 dataset](RGD1-Dataset-2023).
+- `yarpecule/lewis/bem_score.py` implements the [Lewis Structure Score](Lewis-Structure-Score) used for Lewis-structure determination and product screening.
 - `network/` corresponds to the analysis in [Glucose Pyrolysis 2023](Zhao-Glucose-Pyrolysis-2023).
 
-See also: [YARP Overview](YARP-Overview), [Documentation Build](Documentation-Build), [Publications](Publications)
+See also: [YARP Overview](YARP-Overview), [Documentation Build](Documentation-Build), [Publications](Publications), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [Lewis Structure Score](Lewis-Structure-Score), [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration)

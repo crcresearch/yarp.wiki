@@ -19,6 +19,11 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 
 **Architecture**
 - [Package Architecture](Package-Architecture) — Subpackage and module map of `yarp/`
+- [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration) — The two product-enumeration modes
+
+**Project**
+- [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Proposed test cases for agentic YARP v3.0
+- [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial of the v3.0 workflow
 
 **Tooling**
 - [Documentation Build](Documentation-Build) — Sphinx/AutoAPI doc build in `docs/`

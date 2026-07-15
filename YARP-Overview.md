@@ -38,4 +38,6 @@ YARP delegates heavy quantum-chemistry dependencies to containers, interfacing w
 
 The functionality above traces to specific papers, cataloged in [Publications](Publications): the method originates in [Zhao & Savoie 2021](Zhao-Savoie-YARP-2021) and [YARP v2.0](Zhao-Savoie-YARP-v2-2022); the EGAT/`egat_rgd1` barrier model is trained on the [RGD1 dataset](RGD1-Dataset-2023); CREST-based TS guessing follows the [conformational-sampling](Zhao-Conformational-Sampling-2022) work; and network analysis is demonstrated in the [glucose-pyrolysis](Zhao-Glucose-Pyrolysis-2023) study.
 
-See also: [Publications](Publications), [Package Architecture](Package-Architecture), [Documentation Build](Documentation-Build)
+The [YARP 3.0 Tutorial](YARP-3.0-Tutorial) (draft) is the fullest single statement of the v3.0 workflow and terminology, including the two product-enumeration modes ([concerted vs sequential](Concerted-vs-Sequential-Enumeration)). Where agentic v3.0 is headed is captured in the [Agentic YARP Test Cases](Agentic-YARP-Test-Cases).
+
+See also: [Publications](Publications), [Package Architecture](Package-Architecture), [Documentation Build](Documentation-Build), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration), [Agentic YARP Test Cases](Agentic-YARP-Test-Cases)
