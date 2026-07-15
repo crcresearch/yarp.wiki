@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-15] ingest | YARP 3.0 tutorial + agentic test-case mockups
+- by: Chris Sweet via claude-code
+- Ingested docs/references/yarp_3.0_tutorial.{tex,pdf} and project_mockups.md
+- Created [YARP 3.0 Tutorial](YARP-3.0-Tutorial) (source-summary, flagged as early draft), broke out two concept pages: [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration) and [Lewis Structure Score](Lewis-Structure-Score) (with the source's ERM caveats preserved)
+- Created [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) (type: project) for the 3 proposed v3.0 test cases; marked as proposals-not-executed, with Project 3's undocumented/in-development dependencies (product blinders, network class, Cantera conversion) flagged
+- Cross-linked into YARP-Overview and Package-Architecture (bem_score.py ↔ Lewis score; enum.py ↔ enumeration modes); added Methodology-concepts and Project categories to index/Home
+
 ## [2026-07-15] ingest | YARP publication set (8 papers)
 - by: Chris Sweet via claude-code
 - Ingested 8 Savoie-group papers downloaded to docs/references/: original YARP (2021), conformational sampling (2022), YARP v2.0 (2022), heterogeneous catalysis (2022), glucose pyrolysis (2023), RGD1 dataset (2023), YAKS (2025), model reactions (2025)
