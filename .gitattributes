@@ -1,0 +1,2 @@
+index_*.md  merge=union
+log_*.md    merge=union
