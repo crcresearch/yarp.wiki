@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-15] ingest | Phase 1 M1 — local EGAT run validated
+- by: Chris Sweet via claude-code
+- Filed [Phase 1 · M1](Phase1-M1-Local-EGAT): agent drove yarp-init → yarp-progress → yarp-read end-to-end on local/Docker; EGAT characterized 2 reactions of glycolaldehyde (real yarp-read table recorded)
+- Findings captured: environment.yml missing `pandas` + `psutil`; EGAT hard-requires n_cpus=8; driver terminal state is `terminated_normally` / "quiescent state"; ~30s actual EGAT compute (local is validation-only, CRC is for heavy/parallel compute)
+- Honest caveat noted: no bundled reference output exists for the 1_ml_rxn_prop tutorial level, so validated by completion+sanity not exact match
+- Updated Project-Objective status (M1 done) and index
+
 ## [2026-07-15] create | Project Objective (agentic YARP north star)
 - by: Chris Sweet via claude-code
 - Recorded the stated project objective: an LLM agent runs the YARP workflow end-to-end in place of a grad student, on CRC when scale requires
