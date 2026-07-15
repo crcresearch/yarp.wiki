@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-15] update | Lewis score diffed against bem_score.py
+- by: Chris Sweet via claude-code
+- Rewrote [Lewis Structure Score](Lewis-Structure-Score) to match the live `yarp/yarpecule/lewis/bem_score.py` (was based on the tutorial-draft appendix); source: changed to the code file
+- Corrections: aromatic term is now a fused-ring Hückel cluster score + 0.01 bonus (tutorial's `Σ a(r)/n_r` was outdated); formal-charge term includes an `fc_n` factor the tutorial omitted; documented the `adjust_metals` CBC scheme for transition metals
+- FLAGGED (not fixed): `w_rad` default is `+0.1` in code but docstring says `-0.01`; with the internal `rad_env = +pol/(100+pol)`, the radical term evaluates to a small penalty, opposite the documented reward intent — the 2026-06-19 "cosmetic" comment's equivalence does not hold as written. Needs author confirmation.
+
 ## [2026-07-15] ingest | YARP 3.0 tutorial + agentic test-case mockups
 - by: Chris Sweet via claude-code
 - Ingested docs/references/yarp_3.0_tutorial.{tex,pdf} and project_mockups.md
