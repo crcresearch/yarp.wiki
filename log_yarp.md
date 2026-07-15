@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-15] create | Project Objective (agentic YARP north star)
+- by: Chris Sweet via claude-code
+- Recorded the stated project objective: an LLM agent runs the YARP workflow end-to-end in place of a grad student, on CRC when scale requires
+- Grounded the execution substrate in code: `yarp/util/config.py` validates schedulers local/sge/slurm; CRC uses `sge` (qsub in job_manager.py), SGE headers in calc_base.py already CRC-tuned per an ERM note — so CRC support is integration/validation, not new code
+- Rough roadmap: (1) drive workflow end-to-end local→CRC, (2) reproduce [Agentic YARP Test Cases](Agentic-YARP-Test-Cases), (3) new experiments
+- Linked into Agentic-YARP-Test-Cases, index, and Home
+
 ## [2026-07-15] update | Lewis score diffed against bem_score.py
 - by: Chris Sweet via claude-code
 - Rewrote [Lewis Structure Score](Lewis-Structure-Score) to match the live `yarp/yarpecule/lewis/bem_score.py` (was based on the tutorial-draft appendix); source: changed to the code file
