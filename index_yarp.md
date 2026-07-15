@@ -9,5 +9,10 @@ Catalog of all wiki pages, organized by category.
 
 ## Overview
 - [Home](Home_yarp) — Project summary and navigation
+- [YARP Overview](YARP-Overview) — What YARP does and how a user drives it (yarp-init/progress/loop, containers)
 
-<!-- Add pages here as the wiki grows -->
+## Architecture
+- [Package Architecture](Package-Architecture) — Map of the `yarp/` package: subpackages, modules, responsibilities
+
+## Tooling
+- [Documentation Build](Documentation-Build) — How the Sphinx/AutoAPI docs in `docs/` are generated

@@ -14,12 +14,14 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 
 ## Categories
 
-<!-- As top-level categories emerge in index_yarp.md, mirror their
-     headers here with 1-3 representative links per category. This is a
-     curated human-facing nav surface, not a comprehensive catalog —
-     leave that to the Index. -->
+**Overview**
+- [YARP Overview](YARP-Overview) — What YARP does; the yarp-init/progress/loop execution model
 
-*No categories yet. Add them here as the wiki grows.*
+**Architecture**
+- [Package Architecture](Package-Architecture) — Subpackage and module map of `yarp/`
+
+**Tooling**
+- [Documentation Build](Documentation-Build) — Sphinx/AutoAPI doc build in `docs/`
 
 ## Getting Started
 
