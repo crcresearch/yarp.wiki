@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] ingest | Phase 2 Project 1 pilot + findings
+- by: Chris Sweet via claude-code
+- Filed [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot): agent drove a 5-reaction batch (egat -> ll_path -> ll_refine at xTB) on CRC + ran a staged analysis script producing intended/unintended + EGAT-vs-xTB comparison + revisit recommendations
+- Real result: 3 reactions in output (2 intended, both flagged for DFT on large EGAT-xTB gaps; 1 GSM-collapse failure flagged resample)
+- Key findings: 5 unique inputs -> 3 in pickle (NOT dedup; confirmed via fresh init = 5 hashes); unintended reactions are discarded from output by design (irc_val.py "thrown out" note) so pickle-based intended/unintended analysis can't see them; collapsed-GSM 64MB scratch stalled yarp-progress 17 min in NFS D-state
+- Updated Lessons-Learned (batch/analysis gotchas), Agentic-YARP-Test-Cases, Project-Objective (Phase 2 started), index
+
 ## [2026-07-16] synthesis | Papers ↔ Code coupling map
 - by: Chris Sweet via claude-code
 - Created [Papers ↔ Code Coupling](Papers-Code-Coupling) synthesis: table mapping each of the 8 publications to the module/model it underpins, plus the three couplings that mattered operationally (RGD1→egat_rgd1; conf-sampling paper→conf_sampling/ + the sklearn 1.3.0 env pin; model-reactions→TS-search accelerant)
