@@ -17,22 +17,29 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 **Overview**
 - [YARP Overview](YARP-Overview) — What YARP does; the yarp-init/progress/loop execution model
 
-**Architecture**
+**Code**
 - [Package Architecture](Package-Architecture) — Subpackage and module map of `yarp/`
 - [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration) — The two product-enumeration modes
+- [Lewis Structure Score](Lewis-Structure-Score) — The BEM viability score (`bem_score.py`)
+- [Documentation Build](Documentation-Build) — Sphinx/AutoAPI doc build in `docs/`
+
+**Literature**
+- [Publications](Publications) — Hub for the 8 core papers (method, applications, dataset, extensions)
+- [Papers ↔ Code Coupling](Papers-Code-Coupling) — Which paper underpins which module/model in the code
+
+**Experiments**
+- [Phase 1 · M1 — Local EGAT](Phase1-M1-Local-EGAT) — Agent drove EGAT characterization locally
+- [Phase 1 · M3 — CRC EGAT](Phase1-M3-CRC-EGAT) — Same job on the CRC cluster (SGE + Apptainer)
+- [Phase 1 · M4 — CRC xTB Path](Phase1-M4-CRC-xTB-Path) — CREST conformers + xTB GSM TS guesses on CRC
+- [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot) — First batch characterization + agentic analysis
 
 **Project**
 - [Project Objective](Project-Objective) — North star: an LLM runs the YARP workflow, on CRC when needed
 - [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Proposed test cases for agentic YARP v3.0
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial of the v3.0 workflow
 
-**Tooling**
-- [Documentation Build](Documentation-Build) — Sphinx/AutoAPI doc build in `docs/`
-
-**Publications**
-- [Publications](Publications) — The YARP literature hub (method, applications, dataset, extensions)
-- [Zhao-Savoie-YARP-2021](Zhao-Savoie-YARP-2021) — The original YARP method
-- [RGD1-Dataset-2023](RGD1-Dataset-2023) — The 176,992-reaction TS dataset behind barrier prediction
+**Working notes**
+- [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
 
 ## Getting Started
 

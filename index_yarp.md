@@ -11,27 +11,13 @@ Catalog of all wiki pages, organized by category.
 - [Home](Home_yarp) — Project summary and navigation
 - [YARP Overview](YARP-Overview) — What YARP does and how a user drives it (yarp-init/progress/loop, containers)
 
-## Architecture
+## Code
 - [Package Architecture](Package-Architecture) — Map of the `yarp/` package: subpackages, modules, responsibilities
-
-## Methodology concepts
 - [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration) — The two product-enumeration modes and their bond semantics
 - [Lewis Structure Score](Lewis-Structure-Score) — Composite BEM viability score used in Lewis determination and product screening
-
-## Project
-- [Project Objective](Project-Objective) — North star: LLM runs the YARP workflow (on CRC when needed)
-- [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Three proposed test cases for agentic YARP v3.0
-- [Phase 1 · M1 — Local EGAT Run](Phase1-M1-Local-EGAT) — First milestone: agent drove EGAT characterization end-to-end locally (validated)
-- [Phase 1 · M3 — CRC EGAT Run](Phase1-M3-CRC-EGAT) — Same job on the CRC cluster (SGE + apptainer), result identical to local (validated)
-- [Phase 1 · M4 — CRC xTB Path](Phase1-M4-CRC-xTB-Path) — Heavier ll_path stage on CRC: CREST conformers + xTB GSM TS guesses (validated)
-- [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot) — First batch characterization + agentic analysis; surfaced the unintended-discard + count-loss findings
-- [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial/manuscript summarizing the v3.0 workflow (early skeleton)
-
-## Tooling
 - [Documentation Build](Documentation-Build) — How the Sphinx/AutoAPI docs in `docs/` are generated
-- [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
 
-## Publications
+## Literature
 - [Publications](Publications) — Hub for the YARP literature (method, applications, dataset, extensions)
 - [Papers ↔ Code Coupling](Papers-Code-Coupling) — Synthesis: which paper underpins which module/model in the codebase
 
@@ -44,3 +30,17 @@ Catalog of all wiki pages, organized by category.
 - [RGD1-Dataset-2023](RGD1-Dataset-2023) — 176,992-reaction TS dataset behind the barrier model (Sci. Data 2023)
 - [Woulfe-YAKS-2025](Woulfe-YAKS-2025) — Kinetics-guided network exploration (JCTC 2025)
 - [Model-Reactions-2025](Model-Reactions-2025) — Graphically defined model reactions for barrier/TS prediction (JCTC 2025)
+
+## Experiments
+- [Phase 1 · M1 — Local EGAT Run](Phase1-M1-Local-EGAT) — First milestone: agent drove EGAT characterization end-to-end locally (validated)
+- [Phase 1 · M3 — CRC EGAT Run](Phase1-M3-CRC-EGAT) — Same job on the CRC cluster (SGE + apptainer), result identical to local (validated)
+- [Phase 1 · M4 — CRC xTB Path](Phase1-M4-CRC-xTB-Path) — Heavier ll_path stage on CRC: CREST conformers + xTB GSM TS guesses (validated)
+- [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot) — First batch characterization + agentic analysis; surfaced the unintended-discard + count-loss findings
+
+## Project
+- [Project Objective](Project-Objective) — North star: LLM runs the YARP workflow (on CRC when needed)
+- [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Three proposed test cases for agentic YARP v3.0
+- [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial/manuscript summarizing the v3.0 workflow (early skeleton)
+
+## Working notes
+- [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
