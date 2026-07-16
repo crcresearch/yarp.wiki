@@ -42,4 +42,6 @@ Lineage in one line: the [original YARP method](Zhao-Savoie-YARP-2021) (2021) wa
 
 Brett M. Savoie is the group PI. The 2021–2023 papers list Purdue University; the 2025 papers (YAKS, Model Reactions) list the **University of Notre Dame** (`bsavoie2@nd.edu`), reflecting the group's move. This YARP codebase is the `Savoie-Research-Group/yarp` v3.0.0 successor to the original `zhaoqy1996/YARP`.
 
-See also: [YARP Overview](YARP-Overview), [Package Architecture](Package-Architecture)
+For how these papers map onto the code this project runs, see [Papers ↔ Code Coupling](Papers-Code-Coupling).
+
+See also: [YARP Overview](YARP-Overview), [Package Architecture](Package-Architecture), [Papers ↔ Code Coupling](Papers-Code-Coupling)

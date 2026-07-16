@@ -32,6 +32,7 @@ Catalog of all wiki pages, organized by category.
 
 ## Publications
 - [Publications](Publications) — Hub for the YARP literature (method, applications, dataset, extensions)
+- [Papers ↔ Code Coupling](Papers-Code-Coupling) — Synthesis: which paper underpins which module/model in the codebase
 
 ### Source summaries
 - [Zhao-Savoie-YARP-2021](Zhao-Savoie-YARP-2021) — The original YARP method (Nat. Comput. Sci. 2021)
