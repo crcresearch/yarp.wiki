@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] synthesis | Lessons Learned playbook
+- by: Chris Sweet via claude-code
+- Consolidated the scattered M1/M3/M4 gotchas into a single [Lessons Learned](Lessons-Learned) operational playbook (env, containers, running, access) for easy future reuse
+- Added an "AI-agent perspective" section: ops-dominated-not-science, code agent-drivability sharp edges, repo doc gaps a clean install surfaces, the Lewis w_rad latent-bug find, automation-specific monitoring pitfalls
+- Linked into index (Tooling) and cross-referenced Lewis-Structure-Score
+
 ## [2026-07-15] ingest | Phase 1 M4 — CRC xTB ll_path validated
 - by: Chris Sweet via claude-code
 - Filed [Phase 1 · M4](Phase1-M4-CRC-xTB-Path): extended the CRC pipeline to ll_path (CREST conformers + pysisyphus GSM TS guess at xTB); all per-reaction tasks terminated_normally for both reactions
