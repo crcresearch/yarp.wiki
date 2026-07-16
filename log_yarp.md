@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] update | Correction: unintended reactions are retained, not discarded
+- by: Chris Sweet via claude-code
+- Investigated the "retain unintended" question in code: `save_state` (progress_yarp.py) routes unintended + errored reactions to a separate `failed_rxns.pkl` + `failed_status.json`, removing them from the main pickle — nothing is lost
+- Verified on CRC: failed_rxns.pkl held the 2 missing pilot reactions (2469027 = unintended; 643872 = CREST output-validation failure) with reasons in failed_status.json
+- Corrected Phase2-Project1-Pilot, Lessons-Learned, Project-Objective: the earlier "unintended discarded / silent count loss" was a partial-data read (only the main pickle); analysis now reads both pickles → full 5-reaction picture (2 intended, 1 unintended, 1 error, 1 incomplete)
+- Net: Project 1's intended/unintended analysis is doable now with no code change; email question about retaining unintended is answered
+
 ## [2026-07-16] update | Reorganize Home + Index into clear categories
 - by: Chris Sweet via claude-code
 - Restructured Home_yarp and index_yarp into consistent top-level categories: Overview, Code, Literature, Experiments, Project, Working notes
