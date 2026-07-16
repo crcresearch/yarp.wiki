@@ -1,0 +1,50 @@
+---
+type: reference
+up: "[[Project-Objective]]"
+tags: [lessons-learned, playbook, crc, operations, ai-agent]
+related: "[[Phase1-M4-CRC-xTB-Path]]"
+---
+
+# Lessons Learned — Running YARP on CRC with an Agent
+
+Consolidated operational playbook and meta-observations from Phase 1 (an LLM agent driving YARP on the ND CRC cluster: [M1](Phase1-M1-Local-EGAT) local EGAT, [M3](Phase1-M3-CRC-EGAT) CRC EGAT, [M4](Phase1-M4-CRC-xTB-Path) CRC xTB `ll_path`). Read this before the next run to skip the traps we already hit.
+
+## Operational playbook (do-this-next-time)
+
+**Environment (CRC)**
+- CRC has **no conda** (login python 3.9; modules only 3.12/3.14). Install **Miniforge** in `/users/<netid>`, then `conda env create -f environment.yml` (env `yarp`, py 3.10) + `pip install pandas psutil` + `pip install -e .`.
+- Use **`conda env create`, not `mamba env create`** — mamba 2.x prompts "Confirm changes: [Y/n]" reading from `/dev/tty`, so it hangs in a detached session and **ignores a piped `yes`**.
+- `environment.yml` is **missing `pandas` and `psutil`** (both imported at runtime). Install them explicitly.
+- **Never run two conda/mamba installs at once** — a leftover process deadlocks the second on NFS package-cache locks (`D` state, empty env). Kill stragglers first.
+- conda linking over NetFile NFS is **slow** (~34.5k files, ~20 min) but works — watch file-count growth, not `du`.
+
+**Containers**
+- Images are public on Docker Hub under **`erm42/yarp`** (`egat`, `crest`, `pysis_xtb`). **Pre-pull on the frontend** (`apptainer pull`), because compute nodes are offline and YARP's in-job auto-pull will fail there.
+- Naming: YARP maps `erm42/yarp:egat` → **`erm42_yarp_egat.sif`** under `job_manager.sif_location` (a directory). Name the file exactly that.
+- **ORCA (DFT) can't be pulled** — build it on CRC from the EULA tarball (`containers/orca`). This gates M5.
+
+**Running**
+- Run `yarp-init`/`yarp-progress` with **`PYTHONUNBUFFERED=1`** — Python block-buffers stdout when redirected to a file, so logs look empty and a running job looks hung.
+- First `import yarp` over NFS is **slow (~2–5 min cold)**; a `yarp-progress` analysis pass over GSM output can take minutes. Slow ≠ stuck.
+- Config quirks: **EGAT hard-requires `n_cpus: 8`** (a `config.py` guard). EGAT is CPU-only → `queue: long` (not `gpu`).
+- Completion signal: the driver terminal state is **`terminated_normally`** (not `completed`); `yarp-progress` prints "quiescent state" when the DAG is done. `ll_path` tasks are **per-reaction** (`reactant_conformer`/`product_conformer`/`ts_guess`), not global.
+- `yarp-read -ia` shows only the **EGAT barrier table**; `ll_path` output is TS-guess *geometries* in `SCRATCH/*_ll_path.ts_guess/gsm_run*/splined_hei.xyz`.
+
+**Access (area-52 → crcfe01)**
+- Reach area-52 via **`area-52.campus.nd.edu` (VPN)** or the Tailscale short name; the ControlMaster socket lives on area-52 (24 h after an interactive password+Duo login).
+- **The laptop sleeping drops everything** (VPN/Tailscale + ssh-agent key → `Permission denied` or DNS failure). Run **`caffeinate -dimsu &`** during a session, and add the area-52 key to the keychain (`ssh-add --apple-use-keychain`).
+- **Decouple long cluster work from the laptop:** launch an **autonomous tmux drive script** (submit → poll `yarp-progress` → quiescent → `yarp-read`) once, and it runs to completion regardless of connection drops. This was the single most important pattern — every job survived repeated laptop-sleep disconnects.
+
+## AI-agent perspective (what was interesting)
+
+- **Ops dominated, not science.** The chemistry was trivial (2 reactions, ~30 s of EGAT compute); ~95% of effort was provisioning, container plumbing, NFS slowness, and connection flakiness. For the project's thesis ("can an LLM run the workflow instead of a grad student?"), the honest early answer: the orchestration and judgment are well within reach — **the real bottleneck is HPC operations**, which an agent is actually well-suited to (tireless retry loops, autonomous drives, log parsing).
+- **The code is reasonably agent-drivable, with sharp edges.** Good affordances: a `STATUS.json` DAG, a clean "quiescent state" completion signal, and a helpful `FileNotFoundError` for the ORCA `.sif` that even tells you the build command. Sharp edges that tripped the first driver: terminal state `terminated_normally` (not `completed`), the exact-8-CPU EGAT guard, and the `.sif` name sanitization.
+- **A clean install surfaces the repo's own doc gaps.** `environment.yml` missing `pandas`/`psutil`, `setup.py` version `3.0.0` vs docs `conf.py` `0.4.0`, and a stale autoapi index — the "works on the maintainer's machine" gaps show up immediately when an agent builds from scratch.
+- **Reading code + its comments together caught a latent bug.** The Lewis-score `w_rad` default (`+0.1`) contradicts its own 2026-06-19 "cosmetic" comment (which implies `-0.01` given the internal `rad_env = +pol/(100+pol)`), yielding a wrong-sign, ~10× radical term. See [Lewis Structure Score](Lewis-Structure-Score). Flagged to the author, not silently fixed.
+- **Monitoring has automation-specific pitfalls.** Buffered stdout makes running jobs look dead; on NFS, "progressing?" is a file-count delta (not `du`) and "hung?" is a `D`-state/lock question. These are exactly the signals a human watching a terminal reads intuitively but an agent must be told to check.
+
+## Open / next
+
+M5 (DFT refine) needs the ORCA container. The `w_rad` flag awaits the author's call. Then Phase 2 ([Agentic YARP Test Cases](Agentic-YARP-Test-Cases)).
+
+See also: [Project Objective](Project-Objective), [Phase 1 · M3](Phase1-M3-CRC-EGAT), [Phase 1 · M4](Phase1-M4-CRC-xTB-Path), [Lewis Structure Score](Lewis-Structure-Score)

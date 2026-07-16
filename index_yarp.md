@@ -28,6 +28,7 @@ Catalog of all wiki pages, organized by category.
 
 ## Tooling
 - [Documentation Build](Documentation-Build) — How the Sphinx/AutoAPI docs in `docs/` are generated
+- [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
 
 ## Publications
 - [Publications](Publications) — Hub for the YARP literature (method, applications, dataset, extensions)
