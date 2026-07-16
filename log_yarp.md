@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-15] ingest | Phase 1 M3 — CRC EGAT run validated
+- by: Chris Sweet via claude-code
+- Filed [Phase 1 · M3](Phase1-M3-CRC-EGAT): agent drove yarp-init → yarp-progress (qsub to SGE `long` queue) → EGAT in apptainer on a compute node → yarp-read; barriers identical to local M1
+- Documented the CRC environment set up under /users/csweet1 (Miniforge + conda env from environment.yml + pandas/psutil + editable install; erm42_yarp_egat.sif via apptainer pull)
+- Captured provisioning gotchas: mamba env-create /dev/tty prompt (use conda env create), NFS lock deadlock from concurrent installs, slow NFS linking/imports (PYTHONUNBUFFERED + tmux), sif naming convention, area-52 auth flaps on laptop sleep → autonomous tmux drive pattern
+- Updated Project-Objective (M1+M3 done) and index
+
 ## [2026-07-15] ingest | Phase 1 M1 — local EGAT run validated
 - by: Chris Sweet via claude-code
 - Filed [Phase 1 · M1](Phase1-M1-Local-EGAT): agent drove yarp-init → yarp-progress → yarp-read end-to-end on local/Docker; EGAT characterized 2 reactions of glycolaldehyde (real yarp-read table recorded)
