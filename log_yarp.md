@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-15] ingest | Phase 1 M4 — CRC xTB ll_path validated
+- by: Chris Sweet via claude-code
+- Filed [Phase 1 · M4](Phase1-M4-CRC-xTB-Path): extended the CRC pipeline to ll_path (CREST conformers + pysisyphus GSM TS guess at xTB); all per-reaction tasks terminated_normally for both reactions
+- Real artifacts: 3 CREST conformers/species, 3 GSM TS guesses/reaction (splined_hei.xyz, 8-atom structures)
+- Pre-pulled crest (480M) + pysis_xtb (714M) apptainer images on the frontend (compute nodes are offline); autonomous tmux drive survived repeated laptop-sleep area-52 drops
+- Updated Project-Objective (M1+M3+M4 done) and index; next is M5 DFT refine (needs ORCA container)
+
 ## [2026-07-15] ingest | Phase 1 M3 — CRC EGAT run validated
 - by: Chris Sweet via claude-code
 - Filed [Phase 1 · M3](Phase1-M3-CRC-EGAT): agent drove yarp-init → yarp-progress (qsub to SGE `long` queue) → EGAT in apptainer on a compute node → yarp-read; barriers identical to local M1
