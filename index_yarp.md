@@ -22,6 +22,7 @@ Catalog of all wiki pages, organized by category.
 - [Project Objective](Project-Objective) — North star: LLM runs the YARP workflow (on CRC when needed)
 - [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Three proposed test cases for agentic YARP v3.0
 - [Phase 1 · M1 — Local EGAT Run](Phase1-M1-Local-EGAT) — First milestone: agent drove EGAT characterization end-to-end locally (validated)
+- [Phase 1 · M3 — CRC EGAT Run](Phase1-M3-CRC-EGAT) — Same job on the CRC cluster (SGE + apptainer), result identical to local (validated)
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial/manuscript summarizing the v3.0 workflow (early skeleton)
 
 ## Tooling
