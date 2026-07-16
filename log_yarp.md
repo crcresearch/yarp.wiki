@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] experiment | Full-pipeline DFT run: hl_refine validated + root-cause of stalls found
+- by: Chris Sweet via claude-code
+- Ran HAA (2 rxns) through egat→ll_path→ll_refine→hl_refine on CRC; hl_refine.reactant_optimization executed a real PBE-D3BJ/def2-SVP ORCA geometry opt and TERMINATED NORMALLY (8.5 min) — DFT works end-to-end in YARP; full EGAT→xTB→DFT stack validated
+- Full run did NOT aggregate cleanly: identified root cause of all prior stalls — yarp-progress preflight re-walks the entire growing SCRATCH tree over NFS every pass; degrades to 10+ min/pass or D-state hangs as DFT/GSM output accumulates (one clean pass produced zero output in 11 min)
+- Filed the root-cause + mitigations to Lessons-Learned; updated Project-Objective (M5 done; scratch-walk cost is the central scaling blocker)
+
 ## [2026-07-16] experiment | ORCA/DFT container built + validated (M5 unblocked)
 - by: Chris Sweet via claude-code
 - Built the ORCA apptainer container on CRC from the user's ORCA 6.1.1 / OpenMPI 4.1.8 tarball → /users/csweet1/yarp_sif/orca_6.0.1.sif (4.5 GB)
