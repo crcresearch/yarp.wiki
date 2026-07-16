@@ -17,28 +17,30 @@ First run of [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) Project 1 (multi
 
 ## Result (real analysis output)
 
-3 reactions in the output pickle:
+All 5 input reactions accounted for — 3 in the main pickle, 2 in `failed_rxns.pkl` (the analysis reads both):
 
 | reactant → product | EGAT dG‡ | xTB dG‡ | Δ(xTB−EGAT) | class | recommendation |
 |---|---|---|---|---|---|
 | Oc1cn2[nH]n12 → Oc1cn[nH]n1 | 7.08 | 122.93 | +115.9 | intended (inverse) | prioritize for DFT (large gap) |
 | O=C1NN1[C@H]1C=N1 → [O-]c1cncn[nH+]1 | 61.18 | 110.23 | +49.1 | intended | prioritize for DFT (large gap) |
-| C=C(O)C=O.C=CC=C → O=C[C@]1(O)CC=CCC1 | 55.78 | — | — | FAILED | resample: GSM collapsed |
+| C=C(O)C=O.C=CC=C → O=C[C@]1(O)CC=CCC1 | 55.78 | — | — | incomplete* | (see note) |
+| [NH4+] → [NH4+] | 3.62 | — | — | error (CREST) | investigate ("Output validation failed") |
+| O=[N+]([O-])[O-] → same | 3.55 | — | — | **unintended** | resample (more TS conformers) |
 
-The judgment step worked: it flagged the two reactions where EGAT badly disagrees with xTB for higher theory, and caught the failed Diels-Alder for resampling. (The large gaps are plausibly real — hard reactions where xTB found high/unphysical saddles, exactly what "flag for DFT" should catch — but the TS structures were not eyeballed.)
+**Summary: 2 intended, 1 unintended, 1 error, 1 incomplete.** The judgment step worked: it flagged the two intended reactions with large EGAT↔xTB gaps for DFT and correctly classified the unintended one. (The large gaps are plausibly real — hard reactions where xTB found high/unphysical saddles — but the TS structures were not eyeballed.)
+
+\* The Diels-Alder (`5738650`) is "incomplete" only because its stuck `ts_guess` (collapsed GSM) was manually killed mid-run; left alone it would have been routed to `failed_rxns` as well.
 
 ## Findings (the point of running it)
 
-- **5 unique reactions in → 3 in the pickle.** Confirmed not deduplication: a fresh `yarp-init` yields 5 distinct hashes (`3970006`, `5733034`, `2469027`, `5738650`, `643872`). Two left the tracked set during `yarp-progress`:
-  - `2469027` ran **all 7 tasks (incl. `irc_validation`) then disappeared** — consistent with the `irc_val.py` design note *"all of the unintended types are going to be thrown out for now"* (likely IRC-unintended, discarded). *Not confirmed by parsing the raw IRC label.*
-  - `643872` **stopped after CREST conformers** (failed/dropped before `ts_guess`).
-- **Design implication for Project 1:** the pipeline **discards unintended reactions from the output pickle**, so a naive "intended vs unintended" analysis reading the pickle **cannot see the unintended ones** — they are already gone. To do Project 1 step 2 properly, either add a config to retain unintended reactions or read `STATUS.json`/`SCRATCH` (where they persist). This is the key lesson for building the full 100-reaction run.
-- **Silent shrinkage of the tracked set.** Reactions leave `STATUS.json`/pickle without a summary record; the only signal was the task tally dropping mid-run (29→22) and the init-vs-final count mismatch. At scale this needs an explicit reconciliation check (compare `yarp-init` count to final pickle).
-- **Collapsed-GSM scratch stalls the analysis pass.** Reaction `5738650`'s GSM collapsed ("string images collapsed before converging"), producing a 64 MB scratch that put `yarp-progress` into a 17-min NFS `D`-state (≈2 s CPU) — an unattended-run robustness hazard. The underlying `ts_guess` SGE job also thrashed (57 min wallclock, 53 s CPU) until walltime-killed.
+- **Nothing is silently lost — reactions are cleanly segregated (correction of an earlier partial-data read).** All 5 unique reactions (`3970006`, `5733034`, `2469027`, `5738650`, `643872`) are retained. `save_state` in `progress_yarp.py` routes **unintended + errored** reactions to **`failed_rxns.pkl`** plus a human-readable **`failed_status.json`** (with the reason, e.g. *"IRC validation failed: Outcome was 'unintended'"*), removing them from the main output pickle by design. `2469027` was correctly classified **unintended**; `643872` failed CREST output validation.
+- **Project 1's intended/unintended analysis is doable now, no code change.** Read the main pickle (intended) **and** `failed_rxns.pkl` / `failed_status.json` (unintended + errored). The analysis script does this. *(This supersedes the earlier note that unintended reactions were "discarded" and unseeable — that was based on reading only the main pickle.)*
+- **Usability gap, not data loss:** the split across two pickles is undocumented and easy to miss (init reports "5 reactions"; the main pickle then holds fewer). A one-line reconciliation (init count == main + failed) makes it obvious at scale.
+- **Collapsed-GSM scratch stalls the analysis pass (still a real robustness issue).** `5738650`'s GSM collapsed ("string images collapsed before converging"), producing a 64 MB scratch that put `yarp-progress` into a 17-min NFS `D`-state (~2 s CPU); the underlying `ts_guess` SGE job thrashed (57 min wallclock, 53 s CPU) until walltime-killed. Unattended batch runs need a per-reaction guard.
 
 ## Next
 
-- Scale the analysis to a larger sample (RGD1-drawn) once the "retain unintended" question is resolved.
+- Scale the analysis to a larger RGD1-drawn sample — the intended/unintended read (main + `failed_rxns.pkl`) is ready.
 - Add the DFT arm (`hl_refine`) after the ORCA container is built (M5) to complete the EGAT→xTB→DFT quality comparison Project 1 specifies.
 
 See also: [Agentic YARP Test Cases](Agentic-YARP-Test-Cases), [Project Objective](Project-Objective), [Lessons Learned](Lessons-Learned), [Phase 1 · M4](Phase1-M4-CRC-xTB-Path)
