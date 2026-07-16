@@ -7,6 +7,11 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] update | Fold in Ericka's clarification on failed-reaction handling
+- by: Chris Sweet via claude-code
+- Ericka (author) confirmed the failed_rxns.pkl/failed_status.json split + SCRATCH preservation is her built-in yarp-progress routine working as designed
+- Updated Phase2-Project1-Pilot: noted the agent drove everything through yarp-progress (thin loop of repeated calls, ~= yarp-loop; no custom qsub/qstat), and attributed the failed-reaction segregation to her routine; the earlier "data loss" read was pure discoverability (only opened the main pickle)
+
 ## [2026-07-16] update | Correction: unintended reactions are retained, not discarded
 - by: Chris Sweet via claude-code
 - Investigated the "retain unintended" question in code: `save_state` (progress_yarp.py) routes unintended + errored reactions to a separate `failed_rxns.pkl` + `failed_status.json`, removing them from the main pickle — nothing is lost
