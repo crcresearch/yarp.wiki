@@ -35,6 +35,6 @@ So enabling CRC execution is primarily integration + validation of the existing 
 2. **Reproduce Ericka's test cases** — work through [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) (Project 1 is closest to documented/RGD1-style workflow and lowest-risk; Project 3 depends on undocumented functionality).
 3. **New experiments** — identify further high-value agentic experiments once the loop is reliable.
 
-> Status: Phase 1 largely proven. **M1 (local EGAT), M3 (CRC EGAT), and M4 (CRC xTB `ll_path` — CREST + GSM TS guess) all done and validated**, driven autonomously on the cluster. See [M1](Phase1-M1-Local-EGAT), [M3](Phase1-M3-CRC-EGAT), [M4](Phase1-M4-CRC-xTB-Path). Next: M5 (DFT refinement — needs the ORCA container built from the EULA tarball), then Phase 2. This page is updated as milestones land.
+> Status: Phase 1 proven (M1 local EGAT, M3 CRC EGAT, M4 CRC xTB `ll_path`, all validated — see [M1](Phase1-M1-Local-EGAT), [M3](Phase1-M3-CRC-EGAT), [M4](Phase1-M4-CRC-xTB-Path)). **Phase 2 started: the [Project 1 pilot](Phase2-Project1-Pilot)** ran a 5-reaction batch with agentic analysis and surfaced key findings (unintended reactions discarded from output; silent count loss). Open: M5 (DFT, needs ORCA container); scale Project 1 after resolving the "retain unintended" question. Updated as milestones land.
 
 See also: [Agentic YARP Test Cases](Agentic-YARP-Test-Cases), [YARP Overview](YARP-Overview), [Package Architecture](Package-Architecture)

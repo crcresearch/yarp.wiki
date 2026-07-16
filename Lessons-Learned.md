@@ -28,7 +28,12 @@ Consolidated operational playbook and meta-observations from Phase 1 (an LLM age
 - First `import yarp` over NFS is **slow (~2–5 min cold)**; a `yarp-progress` analysis pass over GSM output can take minutes. Slow ≠ stuck.
 - Config quirks: **EGAT hard-requires `n_cpus: 8`** (a `config.py` guard). EGAT is CPU-only → `queue: long` (not `gpu`).
 - Completion signal: the driver terminal state is **`terminated_normally`** (not `completed`); `yarp-progress` prints "quiescent state" when the DAG is done. `ll_path` tasks are **per-reaction** (`reactant_conformer`/`product_conformer`/`ts_guess`), not global.
-- `yarp-read -ia` shows only the **EGAT barrier table**; `ll_path` output is TS-guess *geometries* in `SCRATCH/*_ll_path.ts_guess/gsm_run*/splined_hei.xyz`.
+- `yarp-read -ia` shows only the **EGAT barrier table**; `ll_path` output is TS-guess *geometries* in `SCRATCH/*_ll_path.ts_guess/gsm_run*/splined_hei.xyz`. After `ll_refine`, per-reaction results live in dicts keyed by level: `rxn.barrier['egat_rgd1']`, `rxn.barrier['xtb_pysisyphus']`, and `rxn.outcome_label['xtb_pysisyphus']` (intended / inverse_intended / *_unintended).
+
+**Batch characterization / analysis (from the [Project 1 pilot](Phase2-Project1-Pilot))**
+- **Unintended reactions are discarded from the output pickle** (`irc_val.py`: "all unintended types are thrown out for now"). A "intended vs unintended" analysis reading the pickle therefore **cannot see the unintended ones**. To analyze them, retain them (config) or read `STATUS.json`/`SCRATCH`.
+- **Reconcile input vs output counts.** Reactions leave the tracked set with no summary record — always compare the `yarp-init` count to the final pickle count (the pilot lost 2 of 5 this way).
+- **A collapsed GSM stalls the analysis pass.** A reaction whose GSM "string images collapsed" produced a 64 MB scratch that put `yarp-progress` into a 17-min NFS `D`-state. Guard unattended batch runs against one pathological reaction hanging the whole drive.
 
 **Access (area-52 → crcfe01)**
 - Reach area-52 via **`area-52.campus.nd.edu` (VPN)** or the Tailscale short name; the ControlMaster socket lives on area-52 (24 h after an interactive password+Duo login).
