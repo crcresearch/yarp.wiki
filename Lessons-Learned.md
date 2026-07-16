@@ -21,7 +21,12 @@ Consolidated operational playbook and meta-observations from Phase 1 (an LLM age
 **Containers**
 - Images are public on Docker Hub under **`erm42/yarp`** (`egat`, `crest`, `pysis_xtb`). **Pre-pull on the frontend** (`apptainer pull`), because compute nodes are offline and YARP's in-job auto-pull will fail there.
 - Naming: YARP maps `erm42/yarp:egat` → **`erm42_yarp_egat.sif`** under `job_manager.sif_location` (a directory). Name the file exactly that.
-- **ORCA (DFT) can't be pulled** — build it on CRC from the EULA tarball (`containers/orca`). This gates M5.
+- **ORCA (DFT) can't be pulled** — build it on CRC from the EULA tarball. Recipe that worked (built + validated 2026-07-16):
+  - Get the tarball onto CRC (ORCA Forum, EULA). Adapt the def (`containers/orca/orca_6.0.1.def`): point `%files` at the actual tarball name, and **match its OpenMPI**. We had ORCA 6.1.1 / OpenMPI 4.1.8, but conda-forge tops out earlier in 4.1.x, so use `micromamba create ... "openmpi>=4.1,<4.2"` (ABI-compatible within 4.1.x; we ended up on 4.1.6 and it ran fine).
+  - **Build tmpdir must be node-local, not NFS.** `apptainer build` with `APPTAINER_TMPDIR` on `/users` (NFS) **stalls at OCI extraction** (processes `Sl+`, ~0 CPU, tmpdir not growing). Set `APPTAINER_TMPDIR=/tmp/...` (node-local `/` had ~730 GB free) — then it built in ~5 min.
+  - `apptainer build --fakeroot` **works without a subuid mapping** (single-UID fakeroot is enough for this apt-based def).
+  - Name the output **`orca_6.0.1.sif`** under `sif_location` regardless of the ORCA version inside — YARP's calculators hard-code that filename (`min_opt.py`/`ts_opt.py`/`irc_val.py`).
+  - Validate before trusting it: `apptainer exec <sif> /opt/orca/orca water.inp`. A H₂O PBE/def2-SVP single point ran serial and 2-proc MPI, identical energy, `ORCA TERMINATED NORMALLY`.
 
 **Running**
 - Run `yarp-init`/`yarp-progress` with **`PYTHONUNBUFFERED=1`** — Python block-buffers stdout when redirected to a file, so logs look empty and a running job looks hung.
