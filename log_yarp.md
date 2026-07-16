@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] experiment | ORCA/DFT container built + validated (M5 unblocked)
+- by: Chris Sweet via claude-code
+- Built the ORCA apptainer container on CRC from the user's ORCA 6.1.1 / OpenMPI 4.1.8 tarball → /users/csweet1/yarp_sif/orca_6.0.1.sif (4.5 GB)
+- Two gotchas: openmpi=4.1.8 not on conda-forge (relaxed to ">=4.1,<4.2", landed on 4.1.6, ABI-compatible); apptainer build stalled with APPTAINER_TMPDIR on NFS — fixed by using node-local /tmp (730 GB free)
+- Validated: H2O PBE/def2-SVP single point ran serial AND 2-proc MPI with identical energy (-76.272234), ORCA TERMINATED NORMALLY. Recipe filed to Lessons-Learned; Project-Objective updated (M5 unblocked)
+
 ## [2026-07-16] update | Fold in Ericka's clarification on failed-reaction handling
 - by: Chris Sweet via claude-code
 - Ericka (author) confirmed the failed_rxns.pkl/failed_status.json split + SCRATCH preservation is her built-in yarp-progress routine working as designed
