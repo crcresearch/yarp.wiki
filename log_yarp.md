@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] experiment | Scaling blocker resolved: working dir on VAST removes the stall
+- by: Chris Sweet via claude-code
+- Root cause was yarp-progress re-walking growing SCRATCH over slow home NFS. Fix: move working dir to VAST flash (vaststore01 → /project01, /temp180). Benchmark: 3000-file walk ~2820 ms on /users vs 338 ms on /project01 (~8x)
+- Re-ran M5 full pipeline with working dir on /project01/cvrl/csweet1 — DAG flowed through egat→ll_path→ll_refine→hl_refine(DFT) with NO D-state stalls; DFT jobs running (TS opt on geometry cycle 1); passes fast
+- Access note: csweet1 has /project01/cvrl via cvrl group; no Savoie /temp180 or /groups access (not in bsavoie2-1). Filed to Lessons-Learned + Project-Objective
+
 ## [2026-07-16] experiment | Full-pipeline DFT run: hl_refine validated + root-cause of stalls found
 - by: Chris Sweet via claude-code
 - Ran HAA (2 rxns) through egat→ll_path→ll_refine→hl_refine on CRC; hl_refine.reactant_optimization executed a real PBE-D3BJ/def2-SVP ORCA geometry opt and TERMINATED NORMALLY (8.5 min) — DFT works end-to-end in YARP; full EGAT→xTB→DFT stack validated
