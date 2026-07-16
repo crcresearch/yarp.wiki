@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] update | Reorganize Home + Index into clear categories
+- by: Chris Sweet via claude-code
+- Restructured Home_yarp and index_yarp into consistent top-level categories: Overview, Code, Literature, Experiments, Project, Working notes
+- Home now links the key pages under each heading (8 paper summaries remain under the Publications hub per the curated-nav convention); Index is comprehensive
+- Verified 0 broken links and every content page reachable from the Index
+
 ## [2026-07-16] ingest | Phase 2 Project 1 pilot + findings
 - by: Chris Sweet via claude-code
 - Filed [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot): agent drove a 5-reaction batch (egat -> ll_path -> ll_refine at xTB) on CRC + ran a staged analysis script producing intended/unintended + EGAT-vs-xTB comparison + revisit recommendations
