@@ -7,6 +7,11 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] synthesis | Papers ↔ Code coupling map
+- by: Chris Sweet via claude-code
+- Created [Papers ↔ Code Coupling](Papers-Code-Coupling) synthesis: table mapping each of the 8 publications to the module/model it underpins, plus the three couplings that mattered operationally (RGD1→egat_rgd1; conf-sampling paper→conf_sampling/ + the sklearn 1.3.0 env pin; model-reactions→TS-search accelerant)
+- Cross-linked from Publications and Package-Architecture See also; added to index under Publications
+
 ## [2026-07-16] synthesis | Lessons Learned playbook
 - by: Chris Sweet via claude-code
 - Consolidated the scattered M1/M3/M4 gotchas into a single [Lessons Learned](Lessons-Learned) operational playbook (env, containers, running, access) for easy future reuse
