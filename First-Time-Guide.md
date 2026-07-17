@@ -11,7 +11,7 @@ A prescriptive, do-exactly-this path to run the YARP EGAT→xTB→DFT pipeline o
 
 ## 0. The three rules that prevent most failures
 
-1. **Working dir on VAST, never on the NFS home.** Put the run under `/project01/...` (VAST flash), not `/users/...`. On NFS home, `yarp-progress` stalls as scratch grows.
+1. **Working dir on VAST, never on the NFS home.** Put the run under `/project01/...` (VAST flash), not `/users/...`. On NFS home, `yarp-progress` stalls as scratch grows. (`/groups/<PI>` — shared hybrid-SSD — is a viable fallback; `/bluefs`/`/goldfs` are login-node-only and `/tmp` is node-local, so neither works for a working dir. Full tier map + the CRC docs link: [CRC Infrastructure](CRC-Infrastructure).)
 2. **DFT is expensive; tier it.** EGAT+xTB is seconds-to-minutes/reaction; DFT is ~1–2 h/reaction. Run EGAT+xTB on everything, DFT only on the subset the analysis flags.
 3. **Run detached.** Launch the drive in `tmux` on the cluster so it survives your laptop sleeping / VPN dropping. Never tie a multi-hour run to your ssh session.
 
@@ -42,7 +42,7 @@ for i in egat crest pysis_xtb; do apptainer pull /users/csweet1/yarp_sif/erm42_y
 ```
 **ORCA (DFT)** can't be pulled (EULA). Download the tarball from the ORCA Forum, then build (must be node-local tmpdir, or it stalls):
 ```bash
-export APPTAINER_TMPDIR=/tmp/$USER APPTAINER_CACHEDIR=/tmp/$USER-cache; mkdir -p $APPTAINER_TMPDIR $APPTAINER_CACHEDIR
+export APPTAINER_TMPDIR=/tmp/$USER APPTAINER_CACHEDIR=/tmp/$USER-cache; mkdir -p $APPTAINER_TMPDIR $APPTAINER_CACHEDIR   # /tmp is node-local + fast (auto-cleaned ~10 days)
 # adapt containers/orca/orca_6.0.1.def: point %files at your tarball, set micromamba openmpi to match ("openmpi>=4.1,<4.2")
 apptainer build --fakeroot /users/csweet1/yarp_sif/orca_6.0.1.sif <your.def>   # output MUST be named orca_6.0.1.sif
 ```
