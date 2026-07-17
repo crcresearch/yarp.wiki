@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] experiment | M5 complete — full EGAT→xTB→DFT run + 3-level barrier table
+- by: Chris Sweet via claude-code
+- The m5_dft3 run (VAST working dir, DFT n_cpus:1, hl_refine max_runtime 6h) completed end-to-end; both HAA reactions characterized at all three levels and passed DFT IRC (retained in main pkl)
+- Real 3-level forward dG‡ (kcal/mol): rxn 2107297 EGAT 96.84 / xTB 50.19 / DFT 36.04; rxn 2409865 EGAT 74.98 / xTB 87.27 / DFT 72.10 — rxn 1 shows EGAT ~60 off from DFT (the Project-1 use case)
+- Filed [Phase 1 · M5](Phase1-M5-CRC-DFT); updated Project-Objective (M5 complete) and index
+
 ## [2026-07-16] synthesis | CRC Bring-up Retrospective (full operational record)
 - by: Chris Sweet via claude-code
 - Created [CRC Bring-up Retrospective](CRC-Bringup-Retrospective): the complete narrative of the first end-to-end YARP bring-up on CRC — the layered "whack-a-mole" pattern, an environmental/inexperience/code-fragility categorization table, and layer-by-layer problems+fixes (connection, env, storage/VAST, containers, level-of-theory config)
