@@ -51,6 +51,7 @@ Consolidated operational playbook and meta-observations from Phase 1 (an LLM age
 - Reach area-52 via **`area-52.campus.nd.edu` (VPN)** or the Tailscale short name; the ControlMaster socket lives on area-52 (24 h after an interactive password+Duo login).
 - **The laptop sleeping drops everything** (VPN/Tailscale + ssh-agent key → `Permission denied` or DNS failure). Run **`caffeinate -dimsu &`** during a session, and add the area-52 key to the keychain (`ssh-add --apple-use-keychain`).
 - **Decouple long cluster work from the laptop:** launch an **autonomous tmux drive script** (submit → poll `yarp-progress` → quiescent → `yarp-read`) once, and it runs to completion regardless of connection drops. This was the single most important pattern — every job survived repeated laptop-sleep disconnects.
+- **⚠️ Frontend compute policy — the driver runs on the frontend, keep it light.** Compute (EGAT/CREST/GSM/xTB) goes to **SGE** (`qsub`, `queue: long`), but the `yarp-progress` *driver* loop runs on the login node (`crcfe0{1,2,3}`), which has a usage policy — too much frontend compute can get you **evicted**. Measured footprint: a pass uses **~0.4 core for ~4 min** (the NFS `import yarp` + scratch scan), sub-single-core, fine for a bounded run. For large/long runs, raise the inter-pass `sleep` to cut the duty cycle (the per-pass cost is mostly the NFS env import — an env on VAST would shrink it). Don't run sustained multi-core work on the frontend.
 
 ## AI-agent perspective (what was interesting)
 

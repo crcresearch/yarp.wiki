@@ -7,6 +7,11 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] update | Lessons-Learned: frontend compute policy note
+- by: Chris Sweet via claude-code
+- Noted the CRC frontend usage policy: yarp-progress driver runs on the login node and can be evicted if too heavy. Measured ~0.4 core/~4 min per pass (NFS import + scratch scan); fine bounded, raise inter-pass sleep for long runs
+- Also saved to the crc-docs-reference Claude memory (follows the user across CRC projects)
+
 ## [2026-07-17] update | Lessons-Learned: conda env A/B ops
 - by: Chris Sweet via claude-code
 - Added env-management lessons from the [KHP Arm B](KHP-Fruitfly-Regression) setup: for a two-version A/B, swap the package (pip install -e the alt code, seconds) instead of `conda create --clone` (reads ~1.3 GB / ~41k files off NFS, 15+ min; VAST --prefix barely helps since the read side is NFS-bound)
