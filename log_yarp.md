@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] ingest | CRC docs -> CRC-Infrastructure reference
+- by: Chris Sweet via claude-code
+- Ingested the CRC docs (docs.crc.nd.edu) + live mount probing into a [CRC Infrastructure](CRC-Infrastructure) reference page (storage tiers, scheduler, access) and a crc-docs-reference memory
+- Key facts captured: /groups shared hybrid-SSD; /bluefs+/goldfs login-only; /tmp node-local auto-cleaned ~10d; VAST (vaststore01 -> /project01,/temp180) is the fast tier and is NOT in the CRC docs (found via mount)
+- Augmented the First-Time Guide with the storage-tier fallbacks + docs link
+
 ## [2026-07-17] reference | First-Time Guide (human or AI) + Phase 2 memo updated
 - by: Chris Sweet via claude-code
 - Created [First-Time Guide](First-Time-Guide): prescriptive do-this-to-succeed recipe (access/VAST, env, containers+ORCA build, input.yaml with sane DFT defaults, detached drive, monitoring, reading both pickles, failure taxonomy) — dual-audience human/AI
