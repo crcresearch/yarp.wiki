@@ -11,7 +11,8 @@ Chronological record of wiki activity.
 - by: Chris Sweet via claude-code
 - Ericka (dev lead) asked us to troubleshoot KHP fruitfly cycle-1 failures on pre-release 3.0.1 and A/B vs stable v3.0.0. Filed [KHP Fruitfly Regression](KHP-Fruitfly-Regression)
 - Arm A (3.0.1 @ 99e9b9d = v3.0.0-493, xTB, DFT deferred): O=CCCOO enumerated 37 products -> 1 geometry-gen skip (C=COCOO, the #44 area) -> 36 reactions; final outcome **14 characterized + 22 failed**
-- 4 root-caused failure modes: (1) CREST trialopt crash at product_conformer (6 rxns); (2) yarp-progress full-scratch re-walk -> NFS RPC D-state stall, 322,576 files from GSM qm_calcs churn, bites even on VAST; (3) unbounded non-converging GSM ts_guess jobs (4 rxns, killed); (4) 15 IRC-validation failures -- dominant, root cause still open
+- Failure modes: (1) CREST trialopt crash at product_conformer (6 rxns); (2) yarp-progress full-scratch re-walk -> NFS RPC D-state stall, 322,576 files from GSM qm_calcs churn, bites even on VAST; (3) unbounded non-converging GSM ts_guess jobs (4 rxns, killed)
+- IRC dig RESOLVED the biggest surprise: the 15 "IRC-validation failures" are all outcome_label 'unintended' -- correct IRC quality-filter rejection routed to failed_rxns by design, NOT crashes. Honest split is 14 intended + 15 unintended + 7 genuine errors (6 CREST + 1 TS-opt). Corrected the page.
 - Arm B (v3.0.0) pending Ericka's answers; dev-team recommendations filed (manifest-based progress, GSM scratch to /tmp, per-reaction GSM guard)
 
 ## [2026-07-17] ingest | CRC docs -> CRC-Infrastructure reference

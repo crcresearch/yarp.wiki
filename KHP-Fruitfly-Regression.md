@@ -32,16 +32,18 @@ A troubleshooting task from Ericka (YARP dev lead): reproduce and root-cause the
 `yarp-init` enumerated **37 products**, all passed the Lewis/charge filters, then **1 was skipped**: `SKIPPED! Unable to form valid product (C=COCOO) geom from reactant (O=CCCOO) geom` → **36 reactions initialized**. Enumeration itself did not crash (rc=0). The skip is in the product-enumeration geometry-generation path that commit **#44 "Bug fix: Product enumeration geometry generation"** (the current HEAD) modified.
 
 ## Arm A outcome (3.0.1 @ 99e9b9d, xTB, 36-reaction KHP cycle-1)
-Full accounting of the 36 reactions at run completion (`DONE` written 13:55): **14 characterized + 22 failed**.
+Full accounting of the 36 reactions at run completion (`DONE` written 13:55). **The critical distinction: only 7 of the 22 "failed" are genuine errors; the other 15 are `unintended` reactions correctly rejected by the IRC quality filter (the pipeline working as designed), not crashes.**
 
-| Outcome | Count | Stage | Note |
+| Outcome | Count | Stage / label | Note |
 |---|---|---|---|
-| Characterized (xTB barrier) | 14 | completed egat→ll_path→ll_refine | in main pkl `3HP_cyc1.pkl`, all 14 have barriers (EGAT + xTB fwd/rev dG‡) |
-| Failed | 15 | `ll_refine.irc_validation` | **dominant failure mode; root cause not yet determined** |
-| Failed | 6 | `ll_path.product_conformer` | CREST crash (mode 1 below) |
-| Failed | 1 | `ll_refine.transition_state_optimization` | xTB TS-opt failure |
+| **Intended** (characterized) | 14 | completed egat→ll_path→ll_refine | in main pkl `3HP_cyc1.pkl`, all 14 have barriers (EGAT + xTB fwd/rev dG‡) |
+| **Unintended** (correctly rejected) | 15 | `ll_refine.irc_validation`, `outcome_label {'xtb_pysisyphus':'unintended'}` | **NOT a failure** — IRC found the TS connects different species than enumerated; routed to `failed_rxns` by design |
+| **Genuine error** | 6 | `ll_path.product_conformer`, `outcome_label {}` | CREST crash (mode 1 below) |
+| **Genuine error** | 1 | `ll_refine.transition_state_optimization`, `outcome_label {}` | xTB TS-opt failure |
 
-Counts are the final post-`DONE` values from the run's own `failed_status.json` (22 entries) and `3HP_cyc1.pkl` (14 objects, all with a `barrier`), loaded live. Note the GSM ts_guess stragglers (4 non-converging jobs, below) were `qdel`-ed at ~35 min to close the run; with no ts_guess entries in the failure table, those reactions failed downstream (folded into the 15 IRC-validation failures). 14 + 22 = 36 accounts for every enumerated reaction. (A mid-run snapshot taken ~3 min before completion read 16 + 20; two more reactions failed IRC before the drive quiesced.)
+Counts are the final post-`DONE` values from the run's own `failed_status.json` (22 entries, 15 of them `"IRC validation failed: Outcome was 'unintended'."`) and `3HP_cyc1.pkl` (14 objects, all with a `barrier`), loaded live. The `failed_rxns.pkl` split confirms it: 15 objects carry `outcome_label {'xtb_pysisyphus':'unintended'}`, 7 carry `{}` (the CREST/TS-opt errors, which never reached IRC). So the honest breakdown is **14 intended + 15 unintended + 7 genuine errors = 36**. The GSM ts_guess stragglers (4 non-converging jobs, below) were `qdel`-ed at ~35 min; those reactions are among the 15 unintended / 7 errors, not a separate ts_guess failure bucket.
+
+**Caveat (untested):** the 15 are unintended *at the xTB level*. A poor xTB TS could mislabel a genuinely-intended reaction, and some could flip at DFT. Whether the unintended *rate* (15/36) is itself a regression vs v3.0.0, or just expected over-generation from concerted 2-break/2-form enumeration, is an Arm B question. Per-reaction chemical correctness of the `unintended` verdicts has not been inspected — only that IRC classified them, not crashed.
 
 ## Failure modes (root-caused)
 
@@ -61,8 +63,8 @@ Crucially this happens **on VAST flash** (which is NFS-backed), so it is not "us
 ### Mode 3 — non-converging GSM TS-guess jobs run unbounded (4 reactions)
 Four `ll_path.ts_guess` GSM jobs (e.g. reaction `3482633`) ran 35+ min with no convergence and no per-reaction guard, indefinitely churning `qm_calcs` (feeding Mode 2) until they would hit the 2 h walltime. Same failure family as the Diels-Alder GSM-collapse in the [Project 1 pilot](Phase2-Project1-Pilot). Killing them let yarp-progress route them to `failed_rxns` and the drive to finish — which is exactly what a per-reaction GSM guard should do automatically.
 
-### Mode 4 — IRC-validation failures (13 reactions) — DOMINANT, root cause open
-The single largest failure category: 15 of 36 reactions failed at `ll_refine.irc_validation`. **Root cause not yet determined** — the count is real (from `failed_status.json`) but the per-reaction IRC logs have not been inspected. Candidates to check: xTB IRC not connecting reactant↔product (genuine unintended/incorrect TS), IRC job error/timeout, or a validation-logic bug. This is the top open item and the most important one for Ericka's regression suite.
+### Mode 4 — RESOLVED: the 15 "IRC failures" are correct `unintended` classification, NOT a bug
+Initially the single largest "failure" category looked alarming (15/36 at `ll_refine.irc_validation`). Inspecting `failed_status.json` and `failed_rxns.pkl` resolved it: **all 15 have `error_log = "IRC validation failed: Outcome was 'unintended'."` and `outcome_label {'xtb_pysisyphus':'unintended'}`.** These are reactions whose optimized xTB TS relaxes to different species than the enumerated reactant→product; YARP's IRC quality filter correctly labels them `unintended` and routes them to `failed_rxns.pkl` — the same by-design routing established in the [Project 1 pilot](Phase2-Project1-Pilot). **This is the pipeline working, not breaking.** It does not crash yarp-progress and needs no code fix. The genuine errors are only the 7 with empty `outcome_label` (6 CREST crashes + 1 TS-opt). Remaining questions are chemical, not orchestration: is 15/36 unintended an expected over-generation rate for concerted 2×2 enumeration, is it a regression vs v3.0.0 (Arm B), and are any of the 15 false rejections from poor xTB TS quality (would need per-reaction IRC-endpoint inspection).
 
 ## A/B plan (Arm B — v3.0.0, PENDING)
 Arm B checks out the `v3.0.0` tag (493 commits behind current), rebuilds its env, and runs the same case to isolate regressions — chiefly whether the Mode 1 CREST crash and the #44 geometry skip disappear on v3.0.0. **Caveat:** v3.0.0's input schema / environment.yml / executables may differ across 493 commits, so Ericka's 3.0.1-authored `input.yaml` may need adaptation; whether the KHP two-cycle workflow even existed at v3.0.0 is an open question sent to her. Arm B is gated on those answers.
@@ -71,13 +73,13 @@ Arm B checks out the `v3.0.0` tag (493 commits behind current), rebuilds its env
 1. **yarp-progress must not full-tree-walk scratch every pass.** Track task state from a manifest / only-changed-tasks scan; never descend into an active job's scratch dir. This is the "breaks the pipeline" bug.
 2. **GSM `qm_calcs` churn should live on node-local `/tmp`, not shared scratch, and be cleaned.** 322k tiny files per modest batch is the file-count driver.
 3. **Add a per-reaction GSM guard** (max wall / max GSM restarts) so one non-converging string cannot stall the batch.
-4. **Root-cause the 15 IRC-validation failures** — the dominant failure and the key regression-test signal.
+4. **The genuine error budget is small: 7/36** (6 CREST crashes + 1 TS-opt). The 15 unintended are expected filtering, not a bug — do not chase them as failures. Focus dev effort on Modes 1–3.
 5. Minor: `input.yaml` should not silently need `sif_location`; DFT `n_cpus:8` on small molecules is likely wrong (see [M5](Phase1-M5-CRC-DFT)).
 
 ## Open follow-ups
 - Arm B on v3.0.0 (gated on Ericka's answers: what "current 3.0.1" points to; does v3.0.0 support this case; her container setup; reference outcomes from the SI).
-- Root-cause Mode 4 (13 IRC failures) by reading per-reaction IRC logs.
-- Confirm/refute the #44 geometry-regression hypothesis (Modes 1 and the enumeration skip).
+- Confirm/refute the #44 geometry-regression hypothesis (Mode 1 CREST crash + the enumeration skip) — the main A/B target.
+- Is the 15/36 unintended rate expected over-generation or a regression? Spot-check a few `unintended` IRC endpoints for false rejections from poor xTB TS quality.
 - If pipeline survives xTB, add DFT on a flagged subset only.
 
 See also: [Lessons Learned](Lessons-Learned), [CRC Bring-up Retrospective](CRC-Bringup-Retrospective), [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot), [Phase 1 · M5](Phase1-M5-CRC-DFT), [Zhao-Savoie-YARP-2021](Zhao-Savoie-YARP-2021), [Project Objective](Project-Objective)

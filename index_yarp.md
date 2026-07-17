@@ -37,7 +37,7 @@ Catalog of all wiki pages, organized by category.
 - [Phase 1 · M4 — CRC xTB Path](Phase1-M4-CRC-xTB-Path) — Heavier ll_path stage on CRC: CREST conformers + xTB GSM TS guesses (validated)
 - [Phase 1 · M5 — Full-Stack DFT Run](Phase1-M5-CRC-DFT) — Complete EGAT→xTB→DFT on CRC; three-level barrier table for both reactions (validated)
 - [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot) — First batch characterization + agentic analysis; surfaced the unintended-discard + count-loss findings
-- [KHP Fruitfly Regression](KHP-Fruitfly-Regression) — Reproduce + root-cause YARP 3.0.1 cycle-1 failure modes (CREST crash, scratch-walk stall, GSM non-convergence, IRC failures); A/B vs v3.0.0 (Arm A filed, Arm B pending)
+- [KHP Fruitfly Regression](KHP-Fruitfly-Regression) — Reproduce + root-cause YARP 3.0.1 cycle-1 failures (CREST crash, scratch-walk stall, GSM non-convergence); 15 "IRC failures" resolved as correct unintended-rejection; A/B vs v3.0.0 (Arm A filed, Arm B pending)
 
 ## Project
 - [Project Objective](Project-Objective) — North star: LLM runs the YARP workflow (on CRC when needed)
