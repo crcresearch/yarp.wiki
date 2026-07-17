@@ -37,6 +37,7 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 
 **Project**
 - [Project Objective](Project-Objective) — North star: an LLM runs the YARP workflow, on CRC when needed
+- [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision) — From running YARP to driving discovery; AI-drivable-software principles and an autonomy ladder
 - [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Proposed test cases for agentic YARP v3.0
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial of the v3.0 workflow
 

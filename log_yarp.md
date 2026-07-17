@@ -14,6 +14,12 @@ Chronological record of wiki activity.
 - CLEAN findings: (a) the 6 CREST crashes are deterministic + version-independent (identical failing hashes, #44 hypothesis REFUTED); (b) the one #44 effect is narrow -- C=COCOO fails in BOTH versions, just at different stages (v3.0.0 CREST-crashes it, 3.0.1 drops it at init), no net change; (c) Mode 2 scratch stall reproduces on v3.0.0
 - Intended counts 14 vs 13 are within GSM/kill noise (n=1, 7 vs 4 stragglers killed); both below the SI Table 6 reference of 16 (which is post-DFT). Reverted env to current 99e9b9d after the run
 
+## [2026-07-17] synthesis | Vision: AI-Driven Discovery page created
+- by: Chris Sweet via claude-code
+- After completing the first production task (KHP cycle-1 A/B), filed [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision): from an agent that *runs* YARP to one that *drives discovery*
+- Core thesis (grounded in the KHP failure modes): the scientific core is good; nearly all AI-friction is at the surfaces (I/O, status, error handling, control). Distilled 7 principles for AI-drivable scientific software + an autonomy ladder (L0 human -> L1 runs [done] -> L2 operates resiliently -> L3 decides science -> L4 drives discovery)
+- Near-term surgical fixes (fault isolation, state store, structured events, config validation) generalize the KHP dev-team recommendations; linked into index + Home under Project
+
 ## [2026-07-17] update | Lessons-Learned: frontend compute policy note
 - by: Chris Sweet via claude-code
 - Noted the CRC frontend usage policy: yarp-progress driver runs on the login node and can be evicted if too heavy. Measured ~0.4 core/~4 min per pass (NFS import + scratch scan); fine bounded, raise inter-pass sleep for long runs
