@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] reference | First-Time Guide (human or AI) + Phase 2 memo updated
+- by: Chris Sweet via claude-code
+- Created [First-Time Guide](First-Time-Guide): prescriptive do-this-to-succeed recipe (access/VAST, env, containers+ORCA build, input.yaml with sane DFT defaults, detached drive, monitoring, reading both pickles, failure taxonomy) — dual-audience human/AI
+- Updated the docs/ Phase 2 memo with the latest results (M5 3-level DFT table, VAST scaling fix, measured timing/cost) and reframed to "Phase 2 Progress"; noted timing/monitoring harness as the next report
+- Split the "how to run it" guide from the "what we found" memo, per the incremental team-reporting approach
+
 ## [2026-07-17] reference | Timing profile mined from completed runs
 - by: Chris Sweet via claude-code
 - Mined per-stage runtimes (mine_timing.py: scratch mtime spans + ORCA TOTAL RUN TIME) → [Timing Profile](Timing-Profile)
