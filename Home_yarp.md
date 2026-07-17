@@ -40,6 +40,7 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 
 **Working notes**
 - [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
+- [CRC Bring-up Retrospective](CRC-Bringup-Retrospective) — The full first-bring-up story: problems, causes, fixes, DFT deep-dive
 
 ## Getting Started
 

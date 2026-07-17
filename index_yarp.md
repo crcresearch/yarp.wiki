@@ -44,3 +44,4 @@ Catalog of all wiki pages, organized by category.
 
 ## Working notes
 - [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
+- [CRC Bring-up Retrospective](CRC-Bringup-Retrospective) — Full narrative of the first end-to-end CRC bring-up: every problem, cause, fix, and the DFT config deep-dive
