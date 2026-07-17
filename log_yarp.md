@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] reference | Run-Monitoring Workflow filed
+- by: Chris Sweet via claude-code
+- Filed [Run-Monitoring Workflow](Run-Monitoring-Workflow): the project-shaped half of the real-time monitoring pattern (detached tmux drive writing heartbeat + DONE sentinel; Monitor-tool poll-loop over the ssh hop, self-terminating on DONE)
+- Captures the coverage rules (filter must catch terminal+failure states; trust failed_status.json over prog.out grep; qstat=0 != done) and why the bash re-invoking loop beats yarp-loop for unattended drives (Mode 0 resilience)
+- User-shaped half ("give a status ~1/min when waiting") stays in Claude memory per the memory-boundary rule; validated on mon_val, used for KHP Arm A
+
 ## [2026-07-17] update | KHP regression — Ericka's answers + run-ending qsub bug pinned
 - by: Chris Sweet via claude-code
 - Ericka replied with her init.out + yarp_loop.out. Her run-ending failure root-caused to a line: job_manager.submit() uses subprocess.run(..., check=True); a non-zero qsub exit raises an uncaught CalledProcessError (progress_yarp.py:519 / job_manager.py:34) that ends the whole run. Filed as Mode 0 (most severe) in [KHP Fruitfly Regression](KHP-Fruitfly-Regression)

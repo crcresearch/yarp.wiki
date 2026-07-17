@@ -81,7 +81,7 @@ tmux new-session -d -s yarp 'source ~/miniforge3/etc/profile.d/conda.sh; conda a
 ```
 
 ## 6. Monitor
-Until the timing/monitoring harness lands (planned — heartbeat + ETA + per-task stats), check manually:
+For hands-off real-time tracking use the [Run-Monitoring Workflow](Run-Monitoring-Workflow) (detached drive + Monitor watcher, self-terminating on `DONE`). To check manually:
 ```bash
 ssh area-52.campus.nd.edu 'ssh crcfe01 "tail -3 /project01/cvrl/csweet1/myrun/prog.out; qstat -u csweet1 | tail -n +3 | wc -l"'
 ```

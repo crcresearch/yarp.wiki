@@ -48,5 +48,6 @@ Catalog of all wiki pages, organized by category.
 - [First-Time Guide](First-Time-Guide) — Prescriptive do-this-to-succeed recipe for running YARP on CRC (human or AI)
 - [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
 - [CRC Infrastructure](CRC-Infrastructure) — Storage tiers (VAST vs NFS vs node-local), scheduler, access; from the CRC docs + live probing
+- [Run-Monitoring Workflow](Run-Monitoring-Workflow) — Detached tmux drive + Monitor-tool watcher for real-time, hands-off run tracking (heartbeat, self-terminate on DONE)
 - [CRC Bring-up Retrospective](CRC-Bringup-Retrospective) — Full narrative of the first end-to-end CRC bring-up: every problem, cause, fix, and the DFT config deep-dive
 - [Timing Profile](Timing-Profile) — Measured per-stage runtimes (DFT dominates ~99%); basis for ETA + RGD1 scale planning
