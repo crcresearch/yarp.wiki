@@ -7,6 +7,11 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] update | Lessons-Learned: conda env A/B ops
+- by: Chris Sweet via claude-code
+- Added env-management lessons from the [KHP Arm B](KHP-Fruitfly-Regression) setup: for a two-version A/B, swap the package (pip install -e the alt code, seconds) instead of `conda create --clone` (reads ~1.3 GB / ~41k files off NFS, 15+ min; VAST --prefix barely helps since the read side is NFS-bound)
+- Also filed: persistent CRC background work needs tmux, not nohup-in-ssh (dropped when the outer ssh returns); a killed conda clone leaves a broken env with no bin/python (rm -rf before retry)
+
 ## [2026-07-17] reference | Run-Monitoring Workflow filed
 - by: Chris Sweet via claude-code
 - Filed [Run-Monitoring Workflow](Run-Monitoring-Workflow): the project-shaped half of the real-time monitoring pattern (detached tmux drive writing heartbeat + DONE sentinel; Monitor-tool poll-loop over the ssh hop, self-terminating on DONE)

@@ -17,6 +17,9 @@ Consolidated operational playbook and meta-observations from Phase 1 (an LLM age
 - `environment.yml` is **missing `pandas` and `psutil`** (both imported at runtime). Install them explicitly.
 - **Never run two conda/mamba installs at once** — a leftover process deadlocks the second on NFS package-cache locks (`D` state, empty env). Kill stragglers first.
 - conda linking over NetFile NFS is **slow** (~34.5k files, ~20 min) but works — watch file-count growth, not `du`.
+- **Switching between two code versions (A/B) — swap the package, don't clone the env.** The `yarp` env is **~1.3 GB / ~41k files**; `conda create --clone` reads all of it off NFS home and takes 15+ min. A VAST `--prefix` destination barely helps — the *read* side is the NFS-bound source env. Since two YARP versions share a byte-identical `environment.yml`, just `pip install -e /users/<netid>/yarp_<ver>` into the existing env (seconds), run, then `pip install -e` the original back. Reinstall only the changed package, not the whole env. (Learned the hard way doing the [KHP Arm B](KHP-Fruitfly-Regression) v3.0.0 vs 3.0.1 A/B.)
+- **Persistent background work must run in `tmux`, not `nohup … &` inside the ssh hop.** A `nohup`ed job launched via `ssh area-52 'ssh crcfe01 "… &"'` is dropped when the outer ssh returns; `tmux new-session -d -s <name> '<cmd>'` survives.
+- **A killed `conda create` leaves a broken env** — the env dir and entrypoints exist but there is **no `bin/python`**. `rm -rf` it fully before retrying (that rm is itself slow over NFS).
 
 **Containers**
 - Images are public on Docker Hub under **`erm42/yarp`** (`egat`, `crest`, `pysis_xtb`). **Pre-pull on the frontend** (`apptainer pull`), because compute nodes are offline and YARP's in-job auto-pull will fail there.
