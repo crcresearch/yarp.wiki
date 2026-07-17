@@ -15,6 +15,25 @@ A troubleshooting task from Ericka (YARP dev lead): reproduce and root-cause the
 - Running just **cycle 1** of the KHP fruitfly (her `input.yaml`) gives "results quite disheartening and full of failure modes that break the yarp-progress logic pipeline."
 - Ask: run on current code, and also check out the earlier stable **v3.0.0** tag, to help triage. No "we should see X, Y, Z" reference outcomes extracted yet.
 
+## Ericka's response (2026-07-17): confirmed answers + reference outcomes
+She replied with her own `init.out` and `yarp_loop.out`. Key points:
+- **Her top concern is a RUN-ENDING failure in `yarp-loop`** (a GSM submission step), plus a high rate of CREST failures that she considers **gracefully handled** by yarp-progress. See new Mode 0 below.
+- **Current 3.0.1 = master @ `99e9b9d`** (confirmed, not tagged).
+- **Input schema is unchanged v3.0.0 ↔ v3.0.1** ("under the hood" bug fixes / optimizations only). So **Arm B is unblocked and apples-to-apples**: her exact `input.yaml` runs on v3.0.0.
+- Containers: she uses the default `yarp/containers` location; container *location* is not expected to matter once found. (Confirms `sif_location` omission is a non-issue.)
+- DFT: fine to ignore to start; note **there is no DFT-only refinement path** — hl_refine requires the ll_refine xTB run first.
+- **Reference outcomes (SI Table 6 / Fig 5):** **16 reactions should survive to "intended" after xTB *and* DFT.** Product 1 `C=COCOO` is knowingly dropped at yarp-init (invalid geometry; a high-barrier 77.16 kcal/mol reaction, low concern). Fig 5's 4 priority cycle-1 products: `O=CC=C.OO`, `O=C=CCOO.[H2]`, `O=CCC=O.O`, `O=COO.C=C`.
+
+### Arm A xTB-intended vs the 4 Fig-5 priority products (rdkit canonical, fragment-set match)
+| Fig-5 priority product | In Arm A's 14 xTB-intended? |
+|---|---|
+| `O=CCC=O.O` (malondialdehyde + water) | **yes** (`O.O=CCC=O`) |
+| `O=COO.C=C` (performic acid + ethylene) | **yes** (`C=C.O=COO`) |
+| `O=CC=C.OO` (acrolein + H₂O₂) | no (absent at xTB; check unintended/error buckets or DFT) |
+| `O=C=CCOO.[H2]` | inconclusive (her SMILES `[H2]` is malformed; no open-chain match, I have cyclic isomer `O=C1C[C@H]1OO.[H][H]`) |
+
+2 of 4 priority channels already survive to intended at the xTB stage; the other 2 are candidates for DFT recovery or are in the unintended/error buckets. Directionally consistent with the paper given Arm A is xTB-only. Full 14-vs-16 reconciliation awaits DFT + Arm B.
+
 ## Configuration (Arm A)
 | Field | Value |
 |---|---|
@@ -47,6 +66,18 @@ Counts are the final post-`DONE` values from the run's own `failed_status.json` 
 
 ## Failure modes (root-caused)
 
+### Mode 0 (MOST SEVERE, from Ericka's `yarp_loop.out`) — a single failed `qsub` ends the whole run
+This is the run-ending failure Ericka flagged as her top concern, and it is now pinned to a line. `yarp-loop` crashed with:
+```
+progress_yarp.py:519   job_id = job_manager.submit(script_path)
+job_manager.py:34      subprocess.run(["qsub", str(script_path)], capture_output=True, text=True, check=True)
+subprocess.CalledProcessError: Command '['qsub', '.../3322090..._ll_path.ts_guess/submit_gsm.sh']' returned non-zero exit status 1.
+[..] progress_yarp.py failed with exit code 1; exiting loop.
+```
+`job_manager.submit()` runs `subprocess.run(..., check=True)`, so **any** non-zero `qsub` exit (transient scheduler hiccup, quota, malformed script) raises an **uncaught** `CalledProcessError` that propagates through `progress_yarp()` → `main()` and kills the entire run. **A single failed job submission is fatal to the whole pipeline.** It is not the GSM *calculation* failing — it is the *submission* of the GSM job. `capture_output=True` even captured qsub's stderr, but the exception path discards it, so the reason qsub failed is swallowed. **Fix (small):** wrap the submit in try/except; on failure mark the task failed or retry with backoff, and log qsub's stderr. Do not let it escape.
+
+**Why Arm A never hit this:** our bash drive loop re-invokes `yarp-progress` every pass regardless of exit code, so a crashed pass just rolls into the next. The shipped `yarp-loop` treats a non-zero exit as fatal and stops. Our custom loop was accidentally more resilient — a useful data point, but the shipped loop is what needs the fix.
+
 ### Mode 1 — CREST `trialopt` crash at product-conformer generation (6 reactions)
 `ll_path.product_conformer` fails with YARP's `"Output validation failed."` The scratch `crest_run.err` shows a hard CREST abort:
 ```
@@ -66,20 +97,21 @@ Four `ll_path.ts_guess` GSM jobs (e.g. reaction `3482633`) ran 35+ min with no c
 ### Mode 4 — RESOLVED: the 15 "IRC failures" are correct `unintended` classification, NOT a bug
 Initially the single largest "failure" category looked alarming (15/36 at `ll_refine.irc_validation`). Inspecting `failed_status.json` and `failed_rxns.pkl` resolved it: **all 15 have `error_log = "IRC validation failed: Outcome was 'unintended'."` and `outcome_label {'xtb_pysisyphus':'unintended'}`.** These are reactions whose optimized xTB TS relaxes to different species than the enumerated reactant→product; YARP's IRC quality filter correctly labels them `unintended` and routes them to `failed_rxns.pkl` — the same by-design routing established in the [Project 1 pilot](Phase2-Project1-Pilot). **This is the pipeline working, not breaking.** It does not crash yarp-progress and needs no code fix. The genuine errors are only the 7 with empty `outcome_label` (6 CREST crashes + 1 TS-opt). Remaining questions are chemical, not orchestration: is 15/36 unintended an expected over-generation rate for concerted 2×2 enumeration, is it a regression vs v3.0.0 (Arm B), and are any of the 15 false rejections from poor xTB TS quality (would need per-reaction IRC-endpoint inspection).
 
-## A/B plan (Arm B — v3.0.0, PENDING)
-Arm B checks out the `v3.0.0` tag (493 commits behind current), rebuilds its env, and runs the same case to isolate regressions — chiefly whether the Mode 1 CREST crash and the #44 geometry skip disappear on v3.0.0. **Caveat:** v3.0.0's input schema / environment.yml / executables may differ across 493 commits, so Ericka's 3.0.1-authored `input.yaml` may need adaptation; whether the KHP two-cycle workflow even existed at v3.0.0 is an open question sent to her. Arm B is gated on those answers.
+## A/B plan (Arm B — v3.0.0, UNBLOCKED)
+Ericka confirmed the input schema is unchanged v3.0.0 ↔ v3.0.1, so her exact `input.yaml` runs apples-to-apples on the `v3.0.0` tag (493 commits behind current). Arm B checks out `v3.0.0` in a separate env and runs the same case to isolate regressions — chiefly whether the Mode 1 CREST crash and the #44 geometry skip disappear on v3.0.0, and whether the intended count / unintended rate shifts. No longer gated.
 
-## Recommendations to the dev team (from Arm A alone)
-1. **yarp-progress must not full-tree-walk scratch every pass.** Track task state from a manifest / only-changed-tasks scan; never descend into an active job's scratch dir. This is the "breaks the pipeline" bug.
-2. **GSM `qm_calcs` churn should live on node-local `/tmp`, not shared scratch, and be cleaned.** 322k tiny files per modest batch is the file-count driver.
-3. **Add a per-reaction GSM guard** (max wall / max GSM restarts) so one non-converging string cannot stall the batch.
-4. **The genuine error budget is small: 7/36** (6 CREST crashes + 1 TS-opt). The 15 unintended are expected filtering, not a bug — do not chase them as failures. Focus dev effort on Modes 1–3.
-5. Minor: `input.yaml` should not silently need `sif_location`; DFT `n_cpus:8` on small molecules is likely wrong (see [M5](Phase1-M5-CRC-DFT)).
+## Recommendations to the dev team
+1. **Catch failed `qsub` submissions (Mode 0) — highest priority.** `job_manager.submit()` uses `subprocess.run(..., check=True)`; wrap it so a non-zero qsub exit marks the task failed / retries with backoff and logs qsub's stderr, instead of raising an uncaught `CalledProcessError` that ends the whole run. This is Ericka's run-ending failure.
+2. **yarp-progress must not full-tree-walk scratch every pass.** Track task state from a manifest / only-changed-tasks scan; never descend into an active job's scratch dir. This is the drive-stall bug.
+3. **GSM `qm_calcs` churn should live on node-local `/tmp`, not shared scratch, and be cleaned.** 322k tiny files per modest batch is the file-count driver.
+4. **Add a per-reaction GSM guard** (max wall / max GSM restarts) so one non-converging string cannot stall the batch.
+5. **The genuine error budget is small: 7/36** (6 CREST crashes + 1 TS-opt). The 15 unintended are expected filtering, not a bug — do not chase them as failures.
+6. Minor: `input.yaml` should not silently need `sif_location`; DFT `n_cpus:8` on small molecules is likely wrong (see [M5](Phase1-M5-CRC-DFT)).
 
 ## Open follow-ups
-- Arm B on v3.0.0 (gated on Ericka's answers: what "current 3.0.1" points to; does v3.0.0 support this case; her container setup; reference outcomes from the SI).
-- Confirm/refute the #44 geometry-regression hypothesis (Mode 1 CREST crash + the enumeration skip) — the main A/B target.
-- Is the 15/36 unintended rate expected over-generation or a regression? Spot-check a few `unintended` IRC endpoints for false rejections from poor xTB TS quality.
-- If pipeline survives xTB, add DFT on a flagged subset only.
+- **Reproduce Mode 0 with `yarp-loop`** (not our resilient bash loop) to trigger and confirm the uncaught-`qsub` run-ender, and try to capture *why* qsub returns 1 (scheduler state / stderr).
+- **Run Arm B on v3.0.0** (now unblocked): does the Mode 1 CREST crash + #44 geometry skip disappear? Does the intended count move toward the reference 16?
+- Reconcile Arm A's 14 xTB-intended against the SI Table 6 reference of 16 post-DFT intended, and the 4 Fig-5 priority products (2/4 already match at xTB).
+- Add DFT on the intended subset (no DFT-only path exists; must follow xTB).
 
 See also: [Lessons Learned](Lessons-Learned), [CRC Bring-up Retrospective](CRC-Bringup-Retrospective), [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot), [Phase 1 · M5](Phase1-M5-CRC-DFT), [Zhao-Savoie-YARP-2021](Zhao-Savoie-YARP-2021), [Project Objective](Project-Objective)

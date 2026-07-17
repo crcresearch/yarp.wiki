@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] update | KHP regression — Ericka's answers + run-ending qsub bug pinned
+- by: Chris Sweet via claude-code
+- Ericka replied with her init.out + yarp_loop.out. Her run-ending failure root-caused to a line: job_manager.submit() uses subprocess.run(..., check=True); a non-zero qsub exit raises an uncaught CalledProcessError (progress_yarp.py:519 / job_manager.py:34) that ends the whole run. Filed as Mode 0 (most severe) in [KHP Fruitfly Regression](KHP-Fruitfly-Regression)
+- Our bash drive loop masked it (re-invokes yarp-progress each pass regardless of exit code); the shipped yarp-loop stops on non-zero exit
+- Confirmed: current 3.0.1 = master @ 99e9b9d; input schema unchanged v3.0.0<->v3.0.1 (Arm B now UNBLOCKED); container location a non-issue; no DFT-only path
+- Reference outcomes captured: SI Table 6 = 16 intended after xTB+DFT; Fig 5 = 4 priority products. rdkit check: 2 of 4 priority products (malondialdehyde+water, performic acid+ethylene) already in Arm A's 14 xTB-intended
+
 ## [2026-07-17] experiment | KHP fruitfly regression — Arm A failure modes reproduced
 - by: Chris Sweet via claude-code
 - Ericka (dev lead) asked us to troubleshoot KHP fruitfly cycle-1 failures on pre-release 3.0.1 and A/B vs stable v3.0.0. Filed [KHP Fruitfly Regression](KHP-Fruitfly-Regression)
