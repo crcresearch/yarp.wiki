@@ -39,6 +39,7 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial of the v3.0 workflow
 
 **Working notes**
+- [First-Time Guide](First-Time-Guide) — Do-this-to-succeed recipe for running YARP on CRC (human or AI)
 - [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
 - [CRC Bring-up Retrospective](CRC-Bringup-Retrospective) — The full first-bring-up story: problems, causes, fixes, DFT deep-dive
 

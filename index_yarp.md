@@ -44,6 +44,7 @@ Catalog of all wiki pages, organized by category.
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial/manuscript summarizing the v3.0 workflow (early skeleton)
 
 ## Working notes
+- [First-Time Guide](First-Time-Guide) — Prescriptive do-this-to-succeed recipe for running YARP on CRC (human or AI)
 - [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
 - [CRC Bring-up Retrospective](CRC-Bringup-Retrospective) — Full narrative of the first end-to-end CRC bring-up: every problem, cause, fix, and the DFT config deep-dive
 - [Timing Profile](Timing-Profile) — Measured per-stage runtimes (DFT dominates ~99%); basis for ETA + RGD1 scale planning
