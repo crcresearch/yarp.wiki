@@ -35,6 +35,7 @@ Catalog of all wiki pages, organized by category.
 - [Phase 1 · M1 — Local EGAT Run](Phase1-M1-Local-EGAT) — First milestone: agent drove EGAT characterization end-to-end locally (validated)
 - [Phase 1 · M3 — CRC EGAT Run](Phase1-M3-CRC-EGAT) — Same job on the CRC cluster (SGE + apptainer), result identical to local (validated)
 - [Phase 1 · M4 — CRC xTB Path](Phase1-M4-CRC-xTB-Path) — Heavier ll_path stage on CRC: CREST conformers + xTB GSM TS guesses (validated)
+- [Phase 1 · M5 — Full-Stack DFT Run](Phase1-M5-CRC-DFT) — Complete EGAT→xTB→DFT on CRC; three-level barrier table for both reactions (validated)
 - [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot) — First batch characterization + agentic analysis; surfaced the unintended-discard + count-loss findings
 
 ## Project
