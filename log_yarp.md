@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] experiment | KHP Arm B (v3.0.0) complete — A/B verdict
+- by: Chris Sweet via claude-code
+- Ran identical case on v3.0.0 (swap-the-package into existing env). Result: 13 intended + 17 unintended + 7 CREST errors = 37, vs Arm A 14/15/7 = 36
+- **Verdict: 3.0.1 is NOT dramatically regressed vs v3.0.0.** Failures are largely pre-existing (CREST-3.0.2 crashes, GSM non-convergence, Mode 0/2 orchestration) and reproduce on v3.0.0
+- CLEAN findings: (a) the 6 CREST crashes are deterministic + version-independent (identical failing hashes, #44 hypothesis REFUTED); (b) the one #44 effect is narrow -- C=COCOO fails in BOTH versions, just at different stages (v3.0.0 CREST-crashes it, 3.0.1 drops it at init), no net change; (c) Mode 2 scratch stall reproduces on v3.0.0
+- Intended counts 14 vs 13 are within GSM/kill noise (n=1, 7 vs 4 stragglers killed); both below the SI Table 6 reference of 16 (which is post-DFT). Reverted env to current 99e9b9d after the run
+
 ## [2026-07-17] update | Lessons-Learned: frontend compute policy note
 - by: Chris Sweet via claude-code
 - Noted the CRC frontend usage policy: yarp-progress driver runs on the login node and can be evicted if too heavy. Measured ~0.4 core/~4 min per pass (NFS import + scratch scan); fine bounded, raise inter-pass sleep for long runs

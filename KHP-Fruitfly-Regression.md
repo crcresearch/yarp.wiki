@@ -84,7 +84,7 @@ subprocess.CalledProcessError: Command '['qsub', '.../3322090..._ll_path.ts_gues
 ERROR STOP
 trialopt_warning_  at crest-3.0.2/src/algos/setuptest.f90:349
 ```
-CREST 3.0.2 (in the container) aborts in its trial-optimization setup on these enumerated product geometries; YARP catches the missing output and routes the reaction to `failed_rxns.pkl`. The CREST binary is container-provided and identical across code versions, so a raw CREST crash is not itself a 3.0.1-vs-3.0.0 code regression — **but** the geometries fed to CREST come from product-enumeration geometry generation, which #44 changed. **Hypothesis (untested, Arm B):** if v3.0.0 hands CREST cleaner geometries that do not crash it, #44 introduced a geometry regression.
+CREST 3.0.2 (in the container) aborts in its trial-optimization setup on these enumerated product geometries; YARP catches the missing output and routes the reaction to `failed_rxns.pkl`. The CREST binary is container-provided and identical across code versions. **Arm B REFUTED the #44-regression hypothesis for these crashes:** the exact same 6 reaction hashes crash CREST on both v3.0.0 and 3.0.1 (`only ArmA: []`), so it is a CREST-3.0.2/geometry problem, not a code regression. (v3.0.0 shows a 7th CREST crash, `3483773` = `C=COCOO`, which 3.0.1 instead drops earlier at init — see Arm B results; that is the one narrow #44 effect and it changes nothing net.)
 
 ### Mode 2 — yarp-progress re-walks the growing SCRATCH tree every pass → NFS RPC stall
 Root-caused live: the driving `yarp-progress` process sat in **`D` state, wchan `rpc_wait_bit_killable`** (an NFS RPC wait) for 10+ minutes per pass, with FD open on a GSM ts_guess `qm_calcs` directory. SCRATCH held **322,576 files** at peak, almost all tiny per-image GSM files (`image_NNN.MMM.{xtb.out,charges,gradient,xcontrol}`) created and deleted faster than a walker can stat them. The mechanism: **the GSM (growing-string) TS-guess stage writes an explosion of tiny files into shared scratch, and `yarp-progress` re-walks the whole tree each pass, contending with the live GSM writer over NFS.** Passes ballooned to 5–16 min (vs 30–60 s for a 5-reaction batch).
@@ -97,8 +97,26 @@ Four `ll_path.ts_guess` GSM jobs (e.g. reaction `3482633`) ran 35+ min with no c
 ### Mode 4 — RESOLVED: the 15 "IRC failures" are correct `unintended` classification, NOT a bug
 Initially the single largest "failure" category looked alarming (15/36 at `ll_refine.irc_validation`). Inspecting `failed_status.json` and `failed_rxns.pkl` resolved it: **all 15 have `error_log = "IRC validation failed: Outcome was 'unintended'."` and `outcome_label {'xtb_pysisyphus':'unintended'}`.** These are reactions whose optimized xTB TS relaxes to different species than the enumerated reactant→product; YARP's IRC quality filter correctly labels them `unintended` and routes them to `failed_rxns.pkl` — the same by-design routing established in the [Project 1 pilot](Phase2-Project1-Pilot). **This is the pipeline working, not breaking.** It does not crash yarp-progress and needs no code fix. The genuine errors are only the 7 with empty `outcome_label` (6 CREST crashes + 1 TS-opt). Remaining questions are chemical, not orchestration: is 15/36 unintended an expected over-generation rate for concerted 2×2 enumeration, is it a regression vs v3.0.0 (Arm B), and are any of the 15 false rejections from poor xTB TS quality (would need per-reaction IRC-endpoint inspection).
 
-## A/B plan (Arm B — v3.0.0, UNBLOCKED)
-Ericka confirmed the input schema is unchanged v3.0.0 ↔ v3.0.1, so her exact `input.yaml` runs apples-to-apples on the `v3.0.0` tag (493 commits behind current). Arm B checks out `v3.0.0` in a separate env and runs the same case to isolate regressions — chiefly whether the Mode 1 CREST crash and the #44 geometry skip disappear on v3.0.0, and whether the intended count / unintended rate shifts. No longer gated.
+## Arm B results (v3.0.0, xTB, 37-reaction KHP cycle-1) — COMPLETE
+Ran the identical case on the `v3.0.0` tag (Ericka confirmed the input schema is unchanged v3.0.0 ↔ v3.0.1). Setup note: installed v3.0.0 by swapping the package into the existing env (`pip install -e … --no-deps`), not a full env clone — see [Lessons Learned](Lessons-Learned). Working dir on cvrl VAST; same xTB-only stages as Arm A.
+
+**Head-to-head:**
+| | Arm A (3.0.1 @99e9b9d, 36 rxns) | Arm B (v3.0.0, 37 rxns) |
+|---|---|---|
+| Enumeration | 37 → 36 (C=COCOO skipped at init) | 37 → 37 (C=COCOO kept) |
+| Intended | 14 | 13 |
+| Unintended | 15 | 17 |
+| Errors | 7 (6 CREST + 1 TS-opt) | 7 (7 CREST) |
+| GSM stragglers killed | 4 | 7 |
+
+**Bottom line: the two versions behave essentially the same; 3.0.1 is NOT dramatically regressed vs v3.0.0 on this case.** The disheartening failures are largely **pre-existing** (CREST-3.0.2 crashes, GSM non-convergence, the Mode 0/Mode 2 orchestration bugs all reproduce on v3.0.0), not introduced by the 3.0.1 PRs.
+
+**What the A/B established, cleanly:**
+1. **The 6 CREST `trialopt` crashes are deterministic and version-independent.** Comparing the failing reaction *hashes*: Arm A's 6 CREST-failed reactions are a strict subset of Arm B's 7 (`in both: 6`, `only ArmA: []`) — identical hashes, not a count coincidence, no replicate needed. So **Mode 1 is NOT a #44 regression** — refuted. It's a CREST-3.0.2/geometry problem in both versions.
+2. **The one real #44 effect is narrow and has no net outcome change: C=COCOO.** The "7th" CREST failure in Arm B (`3483773`) is exactly the product `C=COCOO` (rdkit-confirmed) — the one 3.0.1 drops at init. So C=COCOO fails in **both** versions, just at different stages: v3.0.0 passes it through init then **CREST crashes** it; 3.0.1 (post-#44) fails its **init geometry generation** and skips it. Either way C=COCOO is uncharacterized at xTB. #44 changed *where* it dies, not *whether* it's recovered.
+3. **Mode 2 (scratch re-walk stall) reproduces on v3.0.0** — `yarp-progress` sat in `D`-state / NFS RPC wait for 15+ min walking a 235k-file scratch. Same orchestration code, version-independent.
+
+**Do NOT over-read the intended counts (14 vs 13).** The intended/unintended split is confounded by the GSM straggler kills (7 in B vs 4 in A) — killed GSM reactions become downstream failures, and GSM non-convergence is stochastic, so with n=1 the 1-reaction difference is not attributable to the code version. Both land at 13–14 intended at xTB, below the SI Table 6 reference of **16** — expected, since 16 is the *post-DFT* survivor count (some xTB-unintended likely recover at DFT).
 
 ## Recommendations to the dev team
 1. **Catch failed `qsub` submissions (Mode 0) — highest priority.** `job_manager.submit()` uses `subprocess.run(..., check=True)`; wrap it so a non-zero qsub exit marks the task failed / retries with backoff and logs qsub's stderr, instead of raising an uncaught `CalledProcessError` that ends the whole run. This is Ericka's run-ending failure.
