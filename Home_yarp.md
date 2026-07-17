@@ -31,7 +31,9 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 - [Phase 1 · M1 — Local EGAT](Phase1-M1-Local-EGAT) — Agent drove EGAT characterization locally
 - [Phase 1 · M3 — CRC EGAT](Phase1-M3-CRC-EGAT) — Same job on the CRC cluster (SGE + Apptainer)
 - [Phase 1 · M4 — CRC xTB Path](Phase1-M4-CRC-xTB-Path) — CREST conformers + xTB GSM TS guesses on CRC
+- [Phase 1 · M5 — Full-Stack DFT](Phase1-M5-CRC-DFT) — Complete EGAT→xTB→DFT on CRC; three-level barrier table
 - [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot) — First batch characterization + agentic analysis
+- [KHP Fruitfly Regression](KHP-Fruitfly-Regression) — Reproduce + root-cause YARP 3.0.1 failure modes for the dev team; A/B vs v3.0.0
 
 **Project**
 - [Project Objective](Project-Objective) — North star: an LLM runs the YARP workflow, on CRC when needed
@@ -42,6 +44,8 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 - [First-Time Guide](First-Time-Guide) — Do-this-to-succeed recipe for running YARP on CRC (human or AI)
 - [Lessons Learned](Lessons-Learned) — Operational playbook + AI-agent observations for running YARP on CRC
 - [CRC Bring-up Retrospective](CRC-Bringup-Retrospective) — The full first-bring-up story: problems, causes, fixes, DFT deep-dive
+- [CRC Infrastructure](CRC-Infrastructure) — Storage tiers (VAST vs NFS vs node-local), scheduler, access
+- [Timing Profile](Timing-Profile) — Measured per-stage runtimes; basis for ETA + scale planning
 
 ## Getting Started
 
