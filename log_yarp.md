@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-17] reference | Timing profile mined from completed runs
+- by: Chris Sweet via claude-code
+- Mined per-stage runtimes (mine_timing.py: scratch mtime spans + ORCA TOTAL RUN TIME) → [Timing Profile](Timing-Profile)
+- Key numbers (m5_dft3): egat 6s, ll_path mean 2.3m, ll_refine mean 35s, hl_refine(DFT) mean 41m/max 2.15h; DFT ~99% of cost (4.8h ORCA compute for 2 reactions)
+- Implication: RGD1 scale needs DFT tiering (EGAT+xTB on all ~1-3h; DFT only on flagged subset). Failure outliers visible: GSM-collapse 59m, IRC-walltime 34m
+
 ## [2026-07-17] experiment | M5 complete — full EGAT→xTB→DFT run + 3-level barrier table
 - by: Chris Sweet via claude-code
 - The m5_dft3 run (VAST working dir, DFT n_cpus:1, hl_refine max_runtime 6h) completed end-to-end; both HAA reactions characterized at all three levels and passed DFT IRC (retained in main pkl)
