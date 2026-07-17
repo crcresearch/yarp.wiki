@@ -22,7 +22,7 @@ She replied with her own `init.out` and `yarp_loop.out`. Key points:
 - **Input schema is unchanged v3.0.0 ↔ v3.0.1** ("under the hood" bug fixes / optimizations only). So **Arm B is unblocked and apples-to-apples**: her exact `input.yaml` runs on v3.0.0.
 - Containers: she uses the default `yarp/containers` location; container *location* is not expected to matter once found. (Confirms `sif_location` omission is a non-issue.)
 - DFT: fine to ignore to start; note **there is no DFT-only refinement path** — hl_refine requires the ll_refine xTB run first.
-- **Reference outcomes (SI Table 6 / Fig 5):** **16 reactions should survive to "intended" after xTB *and* DFT.** Product 1 `C=COCOO` is knowingly dropped at yarp-init (invalid geometry; a high-barrier 77.16 kcal/mol reaction, low concern). Fig 5's 4 priority cycle-1 products: `O=CC=C.OO`, `O=C=CCOO.[H2]`, `O=CCC=O.O`, `O=COO.C=C`.
+- **Reference outcomes (Zhao & Savoie 2021):** **SI Table 6** ("List of all intended reaction pathways", SI pp. 15-16) lists **16 cycle-1 intended pathways** (indices 0→1 … 0→25) — verified by reading the SI; `C=COCOO` is index 0→1 at 77.16 kcal/mol (matches Ericka; 3.0.1 drops it at yarp-init). The table also lists cycle-2 pathways (1→7, 1→12, 1→27, …). Ericka separately flagged 4 priority cycle-1 products she drew from the paper's **Fig 5** — note Fig 5 itself is "five multistep pathways with >20 kcal/mol barrier reduction," not a literal product list, so the 4 are her selection: `O=CC=C.OO`, `O=C=CCOO.[H2]`, `O=CCC=O.O`, `O=COO.C=C`.
 
 ### Arm A xTB-intended vs the 4 Fig-5 priority products (rdkit canonical, fragment-set match)
 | Fig-5 priority product | In Arm A's 14 xTB-intended? |
