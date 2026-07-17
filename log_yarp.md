@@ -7,6 +7,13 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-16] synthesis | CRC Bring-up Retrospective (full operational record)
+- by: Chris Sweet via claude-code
+- Created [CRC Bring-up Retrospective](CRC-Bringup-Retrospective): the complete narrative of the first end-to-end YARP bring-up on CRC — the layered "whack-a-mole" pattern, an environmental/inexperience/code-fragility categorization table, and layer-by-layer problems+fixes (connection, env, storage/VAST, containers, level-of-theory config)
+- DFT deep-dive documented: n_cpus:4 over-parallelization → opt timeout; n_cpus:1 fixes opts but IRC path-walk still times out at 1h; fix = raise max_runtime; DFT barrier only written when irc_validation completes
+- Added the DFT-config rule to Lessons-Learned; linked the retrospective into index + Home
+- Context: user flagged this as "a gold mine of data for running the code"
+
 ## [2026-07-16] experiment | Scaling blocker resolved: working dir on VAST removes the stall
 - by: Chris Sweet via claude-code
 - Root cause was yarp-progress re-walking growing SCRATCH over slow home NFS. Fix: move working dir to VAST flash (vaststore01 → /project01, /temp180). Benchmark: 3000-file walk ~2820 ms on /users vs 338 ms on /project01 (~8x)
