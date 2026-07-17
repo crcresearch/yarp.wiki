@@ -61,4 +61,4 @@ Consolidated operational playbook and meta-observations from Phase 1 (an LLM age
 
 M5 (DFT refine) needs the ORCA container. The `w_rad` flag awaits the author's call. Then Phase 2 ([Agentic YARP Test Cases](Agentic-YARP-Test-Cases)).
 
-See also: [Project Objective](Project-Objective), [Phase 1 · M3](Phase1-M3-CRC-EGAT), [Phase 1 · M4](Phase1-M4-CRC-xTB-Path), [Lewis Structure Score](Lewis-Structure-Score)
+See also: [Project Objective](Project-Objective), [Phase 1 · M3](Phase1-M3-CRC-EGAT), [Phase 1 · M4](Phase1-M4-CRC-xTB-Path), [Lewis Structure Score](Lewis-Structure-Score), [KHP Fruitfly Regression](KHP-Fruitfly-Regression) (the scratch-walk stall reproduced + quantified at 36-reaction scale)

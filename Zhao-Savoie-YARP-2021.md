@@ -35,4 +35,4 @@ This is the conceptual foundation for the whole package: the bond-electron-matri
 
 > "…YARP (re)discovers both established and unreported reaction pathways and products while simultaneously reducing the cost of reaction characterization by nearly 100-fold and increasing convergence of transition states." (Abstract, p. 479)
 
-See also: [Publications](Publications), [YARP Overview](YARP-Overview), [Package Architecture](Package-Architecture) · Built upon by [Conformational Sampling 2022](Zhao-Conformational-Sampling-2022), [YARP v2.0 2022](Zhao-Savoie-YARP-v2-2022), [Heterogeneous Catalysis 2022](Zhao-Heterogeneous-Catalysis-2022)
+See also: [Publications](Publications), [YARP Overview](YARP-Overview), [Package Architecture](Package-Architecture) · Built upon by [Conformational Sampling 2022](Zhao-Conformational-Sampling-2022), [YARP v2.0 2022](Zhao-Savoie-YARP-v2-2022), [Heterogeneous Catalysis 2022](Zhao-Heterogeneous-Catalysis-2022) · Reproduced by [KHP Fruitfly Regression](KHP-Fruitfly-Regression) (KHP cycle-1 on 3-hydroperoxypropanal)
