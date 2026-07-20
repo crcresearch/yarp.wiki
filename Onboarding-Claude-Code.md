@@ -32,7 +32,45 @@ Your agent self-orients (CLAUDE.md → wiki) and orients *you*. This also demons
 The point: **do not relearn the CRC bring-up or the config traps, they are filed.** That is the payoff of the wiki.
 
 ## 3. CRC access (your setup, simpler than the transcripts)
-On campus or VPN you connect **directly to `crcfe01`**, no jump host. Put the managed ControlMaster block from the `crc` skill in your `~/.ssh/config` (`Host crcfe01`, your NetID, password auth, `ControlMaster auto`, `ControlPersist 24h`), then mint the socket once with an interactive `ssh crcfe01` (NetID + Duo), which also mints the Kerberos ticket your home NFS mount needs. Automated calls are then a **single hop**: `ssh crcfe01 "<cmd>"`.
+On campus or VPN you connect **directly to `crcfe01`**, no jump host. Run this once **on the machine you launch Claude Code from** (edit `NETID`), it writes a managed ControlMaster block to your `~/.ssh/config` and is idempotent (safe to re-run):
+
+```bash
+#!/usr/bin/env bash
+# Persistent ControlMaster to the CRC frontend (crcfe01), on THIS machine.
+# Run on the box you launch Claude Code from, while on campus or VPN. NOT area-52.
+set -euo pipefail
+NETID="${1:-emille35}"          # <-- your CRC NetID, or pass as first arg
+CONFIG=~/.ssh/config
+MARK="# >>> crcfe01 ControlMaster block (managed) >>>"
+mkdir -p ~/.ssh; chmod 700 ~/.ssh
+if [ -e "$CONFIG" ] && grep -qF "$MARK" "$CONFIG"; then
+  echo "[setup] Block already present in $CONFIG — nothing to do."
+else
+  [ -e "$CONFIG" ] && cp "$CONFIG" "${CONFIG}.backup.$(date +%s)"
+  cat >> "$CONFIG" << EOF
+
+$MARK
+Host crcfe01 crcfe0?
+    HostName %h.crc.nd.edu
+    User $NETID
+    PreferredAuthentications password,keyboard-interactive
+    PubkeyAuthentication no
+    GSSAPIAuthentication no
+    ControlMaster auto
+    ControlPath ~/.ssh/cm-%r@%h:%p
+    ControlPersist 24h
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+# <<< crcfe01 ControlMaster block (managed) <<<
+EOF
+  chmod 600 "$CONFIG"
+  echo "[setup] Appended ControlMaster block for User=$NETID to $CONFIG."
+fi
+echo "Next: mint the socket ONCE (on campus/VPN):  ssh crcfe01   # password + Duo, then exit"
+echo "Confirm:  ssh -O check crcfe01   # expect: Master running (pid=...)"
+```
+
+The one interactive `ssh crcfe01` (NetID + Duo) also mints the Kerberos ticket your home NFS mount needs. After that, automated calls are a **single hop**: `ssh crcfe01 "<cmd>"`. (`%h`, `%r`, `%p`, and `~` in the block are SSH placeholders, they stay literal; only `$NETID` is substituted.)
 
 - The area-52 double-hop you will see in the transcripts is *Chris's* workaround for a laptop that is not campus-resident (Tailscale). You do not need it, and skipping it avoids the nested-quote/paren breakage the double hop kept causing.
 - Long runs go in **detached tmux on crcfe01** so they survive a dropped socket (laptop sleep / VPN drop); you just re-auth to check back in. See [Run-Monitoring Workflow](Run-Monitoring-Workflow).

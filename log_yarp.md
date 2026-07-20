@@ -14,6 +14,11 @@ Chronological record of wiki activity.
 - CLEAN findings: (a) the 6 CREST crashes are deterministic + version-independent (identical failing hashes, #44 hypothesis REFUTED); (b) the one #44 effect is narrow -- C=COCOO fails in BOTH versions, just at different stages (v3.0.0 CREST-crashes it, 3.0.1 drops it at init), no net change; (c) Mode 2 scratch stall reproduces on v3.0.0
 - Intended counts 14 vs 13 are within GSM/kill noise (n=1, 7 vs 4 stragglers killed); both below the SI Table 6 reference of 16 (which is post-DFT). Reverted env to current 99e9b9d after the run
 
+## [2026-07-20] update | Onboarding: add copy-paste ControlMaster setup script
+- by: Chris Sweet via claude-code
+- Added a parameterized (NETID) version of the crcfe01 ControlMaster setup script to [Onboarding: Claude Code](Onboarding-Claude-Code) §3, run on the user's own machine (direct, no area-52); regenerated the docs PDF handout
+- Ericka's NetID inferred as emille35 from her yarp_loop.out paths (to confirm)
+
 ## [2026-07-20] reference | Onboarding page + First-Time-Guide access generalized
 - by: Chris Sweet via claude-code
 - Ericka is getting a Claude Code account; created [Onboarding: Claude Code](Onboarding-Claude-Code) (setup incl. cloning the separate wiki repo, self-orientation prompt, reading path, CRC access, Claude Code features, first task = fix Mode 0)
