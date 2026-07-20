@@ -7,6 +7,12 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-20] update | Recorded emille35 CRC access + paths
+- by: erm42 via claude-code
+- Verified via live login on the `crcfe02` frontend (`crcfe01` was hanging on login): `emille35` is in group `bsavoie2-1` (Savoie) with two writable working dirs — `/temp180/bsavoie2/emille35` (VAST flash, preferred SCRATCH) and `/groups/bsavoie2/emille35` (NetApp NFS)
+- Updated the "Access reality" note in [CRC Infrastructure](CRC-Infrastructure) with a per-user access table (emille35 vs csweet1); emille35 has the real Savoie group storage csweet1 lacked
+- Confirms the NetID `emille35` that the 2026-07-20 onboarding entry had inferred-but-unconfirmed for Ericka
+
 ## [2026-07-17] experiment | KHP Arm B (v3.0.0) complete — A/B verdict
 - by: Chris Sweet via claude-code
 - Ran identical case on v3.0.0 (swap-the-package into existing env). Result: 13 intended + 17 unintended + 7 CREST errors = 37, vs Arm A 14/15/7 = 36
