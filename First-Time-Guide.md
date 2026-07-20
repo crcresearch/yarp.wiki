@@ -16,9 +16,12 @@ A prescriptive, do-exactly-this path to run the YARP EGAT→xTB→DFT pipeline o
 3. **Run detached.** Launch the drive in `tmux` on the cluster so it survives your laptop sleeping / VPN dropping. Never tie a multi-hour run to your ssh session.
 
 ## 1. Access
-- Reach the cluster through the area-52 ControlMaster: `ssh area-52.campus.nd.edu 'ssh crcfe01 "<cmd>"'`. The socket is minted by one interactive `ssh crcfe01` (NetID + Duo) from area-52 and lasts 24 h.
-- Run `caffeinate -dimsu &` on the laptop during a session so it doesn't sleep and drop the connection.
-- Confirm a writable VAST path: `find /project01 /temp180 -maxdepth 1 -writable -type d`. (Group storage like `/temp180/<PI>` needs that PI's group membership.)
+Set up a persistent ControlMaster to the frontend once; every automated call then reuses the socket for 24 h. Pick the form that matches how you reach campus:
+
+- **Default (on campus or VPN): connect directly to `crcfe01`.** Put the managed ControlMaster block from the `crc` skill in *your* `~/.ssh/config` (`Host crcfe01`, your NetID, password auth, `ControlMaster auto`, `ControlPersist 24h`). Mint it once with an interactive `ssh crcfe01` (NetID + Duo), which also mints the Kerberos ticket your home NFS mount needs. Automated calls are then a **single hop**: `ssh crcfe01 "<cmd>"`.
+- **Variant (laptop not campus-resident, e.g. Tailscale): jump through a persistent campus host you own.** Park the socket on a long-lived campus box (for csweet1 that is area-52) and double-hop: `ssh area-52.campus.nd.edu 'ssh crcfe01 "<cmd>"'`. Only needed if you cannot hold a direct socket to `crcfe01`. *(The command examples below use this jump form; direct users simply drop the `ssh area-52.campus.nd.edu '...'` wrapper and run `ssh crcfe01 "<cmd>"`. The single hop also avoids the nested-quote/paren breakage the double hop is prone to.)*
+- If running from a laptop, `caffeinate -dimsu &` during a session so it does not sleep and drop the socket. Long runs should go in **detached tmux on crcfe01** (§5) so they survive a dropped socket regardless.
+- Confirm a writable VAST path: `find /project01 /temp180 -maxdepth 1 -writable -type d`. (Group storage like `/temp180/<PI>` or `/project01/<group>` needs that group's membership.)
 
 ## 2. Environment (once)
 CRC has no conda. Install Miniforge in home and build the env:
@@ -105,4 +108,4 @@ python -c "import pickle; d=pickle.load(open('failed_rxns.pkl','rb')); print(len
 | apptainer build stalls at extraction | `APPTAINER_TMPDIR` on NFS | set it to node-local `/tmp` |
 | `ModuleNotFoundError: pandas/psutil` | missing from `environment.yml` | `pip install pandas psutil` |
 
-See also: [Lessons Learned](Lessons-Learned), [CRC Bring-up Retrospective](CRC-Bringup-Retrospective), [Timing Profile](Timing-Profile), [Project Objective](Project-Objective)
+See also: [Lessons Learned](Lessons-Learned), [CRC Bring-up Retrospective](CRC-Bringup-Retrospective), [Timing Profile](Timing-Profile), [Project Objective](Project-Objective), [Onboarding: Claude Code](Onboarding-Claude-Code)

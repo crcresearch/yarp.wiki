@@ -50,6 +50,8 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 
 ## Getting Started
 
+**New to the project with a Claude Code account?** Start with [Onboarding: Claude Code](Onboarding-Claude-Code) (setup, reading path, CRC access, a good first task).
+
 Ask your LLM to ingest key project documents:
 
 > "Read the README and any key docs, then build out the wiki with concept pages, entity pages, and cross-references."

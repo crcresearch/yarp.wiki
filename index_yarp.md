@@ -10,6 +10,7 @@ Catalog of all wiki pages, organized by category.
 ## Overview
 - [Home](Home_yarp) — Project summary and navigation
 - [YARP Overview](YARP-Overview) — What YARP does and how a user drives it (yarp-init/progress/loop, containers)
+- [Onboarding: Claude Code](Onboarding-Claude-Code) — Getting a new team member productive with Claude Code on this project (setup, reading path, CRC access, first task)
 
 ## Code
 - [Package Architecture](Package-Architecture) — Map of the `yarp/` package: subpackages, modules, responsibilities

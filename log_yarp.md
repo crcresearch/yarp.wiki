@@ -14,6 +14,12 @@ Chronological record of wiki activity.
 - CLEAN findings: (a) the 6 CREST crashes are deterministic + version-independent (identical failing hashes, #44 hypothesis REFUTED); (b) the one #44 effect is narrow -- C=COCOO fails in BOTH versions, just at different stages (v3.0.0 CREST-crashes it, 3.0.1 drops it at init), no net change; (c) Mode 2 scratch stall reproduces on v3.0.0
 - Intended counts 14 vs 13 are within GSM/kill noise (n=1, 7 vs 4 stragglers killed); both below the SI Table 6 reference of 16 (which is post-DFT). Reverted env to current 99e9b9d after the run
 
+## [2026-07-20] reference | Onboarding page + First-Time-Guide access generalized
+- by: Chris Sweet via claude-code
+- Ericka is getting a Claude Code account; created [Onboarding: Claude Code](Onboarding-Claude-Code) (setup incl. cloning the separate wiki repo, self-orientation prompt, reading path, CRC access, Claude Code features, first task = fix Mode 0)
+- Generalized First-Time-Guide access: direct ControlMaster to crcfe01 is the default (on campus/VPN, single hop); the area-52 double-hop is a variant for a non-campus-resident laptop (Tailscale). Ericka has no area-52 access and does not need it
+- Linked Onboarding into index (Overview) + Home (Getting Started)
+
 ## [2026-07-17] synthesis | Vision: AI-Driven Discovery page created
 - by: Chris Sweet via claude-code
 - After completing the first production task (KHP cycle-1 A/B), filed [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision): from an agent that *runs* YARP to one that *drives discovery*
