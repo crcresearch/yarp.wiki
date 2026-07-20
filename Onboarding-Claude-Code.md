@@ -44,7 +44,7 @@ CONFIG=~/.ssh/config
 MARK="# >>> crcfe01 ControlMaster block (managed) >>>"
 mkdir -p ~/.ssh; chmod 700 ~/.ssh
 if [ -e "$CONFIG" ] && grep -qF "$MARK" "$CONFIG"; then
-  echo "[setup] Block already present in $CONFIG — nothing to do."
+  echo "[setup] Block already present in $CONFIG, nothing to do."
 else
   [ -e "$CONFIG" ] && cp "$CONFIG" "${CONFIG}.backup.$(date +%s)"
   cat >> "$CONFIG" << EOF
