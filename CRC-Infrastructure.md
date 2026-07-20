@@ -24,6 +24,15 @@ Durable reference for the ND CRC cluster as it bears on running YARP. Sourced fr
 
 **Access reality:** VAST/`temp180` per-user and `/groups/<PI>` dirs are group-gated. csweet1 can write `/project01/cvrl` (CVRL group) but has no Savoie access (`/temp180/bsavoie2`, `/groups/bsavoie2` need `bsavoie2-1` membership).
 
+**Per-user access (verified 2026-07-20):**
+
+| NetID | Groups | Writable working dirs |
+|---|---|---|
+| `emille35` | `bsavoie2-1` (Savoie) | `/temp180/bsavoie2/emille35` (VAST flash — preferred SCRATCH), `/groups/bsavoie2/emille35` (NetApp NFS, hybrid SSD, ~5 TB group quota) |
+| `csweet1` | CVRL | `/project01/cvrl/csweet1` (VAST flash); **no** Savoie access |
+
+Being in `bsavoie2-1`, `emille35` has the real Savoie group storage csweet1 lacked; use `/temp180/bsavoie2/emille35` (VAST) as the working dir per rule #1 of the [First-Time Guide](First-Time-Guide). Access confirmed via a live login on the `crcfe02` frontend (`crcfe01` was hanging on login 2026-07-20).
+
 ## Compute & software
 - **Scheduler: SGE/UGE** — `qsub` / `qstat` / `qdel` / `qacct` (not SLURM). Frontends `crcfe0{1,2,3}.crc.nd.edu`.
 - **No conda** — use Environment Modules (`module load python/3.12`) or install Miniforge in home (what YARP uses).
