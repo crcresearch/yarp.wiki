@@ -12,6 +12,8 @@ An in-progress tutorial/manuscript collecting the Savoie group's approach to hig
 
 > **⚠️ Draft status:** this is an early skeleton, not a finished document — placeholder abstract ("Let's go YARP!"), section content mostly in outline-bullet form, placeholder author strings ("The Quartet", "The OGs"), and inline `[ERM: ...]` editorial notes. Treat structure and definitions as current intent; treat specific claims as provisional until the manuscript matures.
 
+> **⚠️ The code is authoritative over this tutorial.** Per the author (Ericka Roy Miller, 2026-07-24): the tutorial was written to **describe what the code *is* doing, not what it *should* do**. Wherever the tutorial and the current source disagree, **trust the code and flag the tutorial as stale** — do not treat the tutorial as a spec the code is expected to meet. This is the descriptive-vs-prescriptive distinction, and it is the reason the [Lewis Structure Score](Lewis-Structure-Score) page was rewritten to match `bem_score.py` rather than the tutorial appendix. It reinforces the global rule (when a wiki/source claim conflicts with observed code, the observation wins).
+
 ## Scope (stated)
 
 - **In scope:** the group's philosophy of high-throughput reaction characterization + CRN exploration (Section 2), and detailed user guides for common use-cases (Section 3).

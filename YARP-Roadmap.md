@@ -22,16 +22,16 @@ The dev team wants to slot in additional/better back-ends (author-stated):
 
 ## Known robustness gaps (surfaced by this project)
 
-These are documented in detail elsewhere; collected here so the roadmap is complete. Most are the [AI-drivable-software](AI-Driven-Discovery-Vision) surface fixes.
+These are documented in detail elsewhere; collected here so the roadmap is complete. Most are the [AI-drivable-software](AI-Driven-Discovery-Vision) surface fixes. **Developer-ready, issue-formatted writeups of all six** (problem → reproduction → proposed solution → scope → testing) are drafted in [Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts) (drafts only — no GitHub issues filed).
 
-| Gap | Where documented | One-line |
-|---|---|---|
-| Uncaught `qsub` failure ends the whole run (**Mode 0**) | [KHP Fruitfly Regression](KHP-Fruitfly-Regression) | `job_manager.submit()` uses `check=True`; wrap it — highest-priority fix |
-| `yarp-progress` re-walks the growing SCRATCH tree every pass | [Lessons Learned](Lessons-Learned) / [CRC Bring-up Retrospective](CRC-Bringup-Retrospective) | incremental/manifest-based preflight instead of an O(everything) NFS walk |
-| No per-reaction GSM guard (non-converging strings run unbounded) | [KHP Fruitfly Regression](KHP-Fruitfly-Regression) | max-wall / max-restart per reaction so one bad reaction can't stall the batch |
-| GSM `qm_calcs` churn floods shared scratch | [KHP Fruitfly Regression](KHP-Fruitfly-Regression) | put per-image GSM files on node-local `/tmp` and clean them |
-| Lewis-score `w_rad` sign/magnitude discrepancy | [Lewis Structure Score](Lewis-Structure-Score) | code default `+0.1` vs docstring `−0.01`; wrong-sign radical term — needs author confirmation |
-| Result access needs tribal knowledge (two pickles, `terminated_normally` ≠ done) | [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision) | structured, machine-first status/results |
+| Gap | Draft | Evidence | One-line |
+|---|---|---|---|
+| Uncaught `qsub` failure ends the whole run (**Mode 0**) | [#1](Robustness-Gap-Issue-Drafts#issue-1--a-single-failed-qsub-submission-aborts-the-entire-run-mode-0) | [KHP](KHP-Fruitfly-Regression) | `job_manager.submit()` uses `check=True`; wrap it — highest-priority fix |
+| `yarp-progress` re-walks the growing SCRATCH tree every pass | [#2](Robustness-Gap-Issue-Drafts#issue-2--yarp-progress-re-walks-the-entire-growing-scratch-tree-every-pass) | [Lessons Learned](Lessons-Learned) / [Retrospective](CRC-Bringup-Retrospective) | incremental/manifest-based preflight instead of an O(everything) NFS walk |
+| No per-reaction GSM guard (non-converging strings run unbounded) | [#3](Robustness-Gap-Issue-Drafts#issue-3--non-converging-gsm-ts-guess-jobs-run-unbounded-no-per-reaction-guard) | [KHP](KHP-Fruitfly-Regression) | max-wall / max-restart per reaction so one bad reaction can't stall the batch |
+| GSM `qm_calcs` churn floods shared scratch | [#4](Robustness-Gap-Issue-Drafts#issue-4--gsm-qm_calcs-writes-hundreds-of-thousands-of-tiny-files-into-shared-scratch) | [KHP](KHP-Fruitfly-Regression) | put per-image GSM files on node-local `/tmp` and clean them |
+| Result access needs tribal knowledge (two pickles, `terminated_normally` ≠ done) | [#5](Robustness-Gap-Issue-Drafts#issue-5--reading-results-requires-tribal-knowledge-two-pickles-ambiguous-states) | [Vision](AI-Driven-Discovery-Vision) | structured, machine-first status/results |
+| Lewis-score `w_rad` sign/magnitude discrepancy | [#6](Robustness-Gap-Issue-Drafts#issue-6--lewis-score-w_rad-radical-term-wrong-signmagnitude-vs-its-docstring) | [Lewis Structure Score](Lewis-Structure-Score) | code `+0.1` vs docstring `−0.01`; **on TODO — needs testing to decide direction before any change** |
 
 ## See also
-[Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline), [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision), [KHP Fruitfly Regression](KHP-Fruitfly-Regression), [Lessons Learned](Lessons-Learned), [Project Objective](Project-Objective)
+[Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts), [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline), [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision), [KHP Fruitfly Regression](KHP-Fruitfly-Regression), [Lessons Learned](Lessons-Learned), [Project Objective](Project-Objective)

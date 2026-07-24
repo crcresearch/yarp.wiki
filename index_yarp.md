@@ -47,6 +47,7 @@ Catalog of all wiki pages, organized by category.
 - [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision) — From an agent that *runs* YARP to one that *drives discovery*; AI-drivable-software principles + autonomy ladder, grounded in the KHP task
 - [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Three proposed test cases for agentic YARP v3.0
 - [YARP Roadmap](YARP-Roadmap) — Known limitations + dev-team TODO (hl_refine resume, g-xTB/Gaussian integration) and the surfaced robustness gaps
+- [Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts) — Developer-ready GitHub-issue-format writeups of the 6 robustness gaps (problem → repro → solution → scope → testing); drafts only, not filed
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial/manuscript summarizing the v3.0 workflow (early skeleton)
 
 ## Working notes
