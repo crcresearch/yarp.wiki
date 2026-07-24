@@ -7,6 +7,14 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-24] synthesis | Robustness-gap issue drafts + tutorial-authority + w_rad status
+- by: erm42 via claude-code
+- Created [Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts): developer-ready, GitHub-issue-format writeups of the 6 identified robustness gaps (Mode 0 qsub abort; scratch re-walk preflight; unbounded GSM; GSM scratch churn; two-pickle tribal knowledge; Lewis w_rad). Each has problem → reproduction → proposed solution+justification → code scope → testing plan. **Drafts only — explicitly NOT filed as GitHub issues** (per user)
+- Grounded scope/testing against live code @ 99e9b9d: verified `job_manager.py` SGE submit L34 + SLURM submit L20 both use `check=True`; `progress_yarp.py` submit call sites L452/L519 + preflight L123–146; `ts_guess.py` already has `_parse_gsm_quality`/early-stop hook; `bem_score.py` w_rad=+0.1 L20 / docstring −0.01 L59 / rad_env L90. Mapped each test to real modules (`test/main_yarp/test_progress_yarp.py` has failure-scenario + submit mocks; `test/yarpecule/lewis/test_bem_score.py` has NO radical coverage yet)
+- **Tutorial authority (user):** added a rule to [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — the tutorial describes what the code IS doing, not what it SHOULD do; where they disagree, trust the code and flag the tutorial stale (descriptive not prescriptive; reinforces the global observed-code-wins rule)
+- **w_rad status (user):** no answer yet; resolving it is on the dev TODO and needs testing to decide which of code/docstring is intended before any change. Recorded on [Lewis Structure Score](Lewis-Structure-Score) + Issue 6; do-not-fix-blindly
+- Wired the drafts into [YARP Roadmap](YARP-Roadmap) (deep-linked per-issue table) + index (Project)
+
 ## [2026-07-24] ingest | Lead-dev insights on the EGAT→xTB→DFT pipeline
 - by: erm42 via claude-code
 - Ericka (YARP dev lead) supplied 8 points on the level-of-theory pipeline. Created three pages: [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline) (concept — what each level is trustworthy for), [DFT Method Selection](DFT-Method-Selection) (reference — functional/basis guidance), [YARP Roadmap](YARP-Roadmap) (project — known limits + dev TODO)
