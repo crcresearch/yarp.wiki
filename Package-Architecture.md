@@ -41,4 +41,4 @@ Map of the `yarp/` Python package as it exists in source (branch `master`, `setu
 - `yarpecule/lewis/bem_score.py` implements the [Lewis Structure Score](Lewis-Structure-Score) used for Lewis-structure determination and product screening.
 - `network/` corresponds to the analysis in [Glucose Pyrolysis 2023](Zhao-Glucose-Pyrolysis-2023).
 
-See also: [YARP Overview](YARP-Overview), [Documentation Build](Documentation-Build), [Publications](Publications), [Papers ↔ Code Coupling](Papers-Code-Coupling), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [Lewis Structure Score](Lewis-Structure-Score), [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration)
+See also: [YARP Overview](YARP-Overview), [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline), [Documentation Build](Documentation-Build), [Publications](Publications), [Papers ↔ Code Coupling](Papers-Code-Coupling), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [Lewis Structure Score](Lewis-Structure-Score), [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration)

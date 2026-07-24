@@ -7,7 +7,7 @@ source: "[[README]]"
 
 # YARP Overview
 
-Yet Another Reaction Program (YARP) is a high-throughput reaction characterization engine for exploring chemical reaction networks. This page summarizes what YARP does and how a user drives it; module-level structure lives in [Package Architecture](Package-Architecture).
+Yet Another Reaction Program (YARP) is a high-throughput reaction characterization engine for exploring chemical reaction networks. This page summarizes what YARP does and how a user drives it; module-level structure lives in [Package Architecture](Package-Architecture), and the level-of-theory ladder (what EGAT/xTB/DFT are each trustworthy for) lives in [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline).
 
 ## What it does (v3.0.0)
 
@@ -40,4 +40,4 @@ The functionality above traces to specific papers, cataloged in [Publications](P
 
 The [YARP 3.0 Tutorial](YARP-3.0-Tutorial) (draft) is the fullest single statement of the v3.0 workflow and terminology, including the two product-enumeration modes ([concerted vs sequential](Concerted-vs-Sequential-Enumeration)). Where agentic v3.0 is headed is captured in the [Agentic YARP Test Cases](Agentic-YARP-Test-Cases).
 
-See also: [Publications](Publications), [Package Architecture](Package-Architecture), [Documentation Build](Documentation-Build), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration), [Agentic YARP Test Cases](Agentic-YARP-Test-Cases)
+See also: [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline), [Publications](Publications), [Package Architecture](Package-Architecture), [Documentation Build](Documentation-Build), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration), [Agentic YARP Test Cases](Agentic-YARP-Test-Cases)

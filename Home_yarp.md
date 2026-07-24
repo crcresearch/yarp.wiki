@@ -19,6 +19,7 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 
 **Code**
 - [Package Architecture](Package-Architecture) — Subpackage and module map of `yarp/`
+- [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline) — The EGAT→xTB→DFT ladder and what each level is trustworthy for
 - [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration) — The two product-enumeration modes
 - [Lewis Structure Score](Lewis-Structure-Score) — The BEM viability score (`bem_score.py`)
 - [Documentation Build](Documentation-Build) — Sphinx/AutoAPI doc build in `docs/`
@@ -39,6 +40,7 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 - [Project Objective](Project-Objective) — North star: an LLM runs the YARP workflow, on CRC when needed
 - [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision) — From running YARP to driving discovery; AI-drivable-software principles and an autonomy ladder
 - [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Proposed test cases for agentic YARP v3.0
+- [YARP Roadmap](YARP-Roadmap) — Known limitations + dev-team TODO
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial of the v3.0 workflow
 
 **Working notes**

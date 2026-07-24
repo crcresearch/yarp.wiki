@@ -70,6 +70,7 @@ hl_refine:                         # DFT (ORCA) — the two settings that matter
 ```
 - **DFT `n_cpus: 1`** — 4-core MPI on a small molecule is communication-bound (~5 min/SCF vs ~2 s serial) and times out. Serial converges in minutes.
 - **DFT `max_runtime: "06:00:00"`** — the default 1 h is too short for the DFT IRC (a forward+backward path walk). The DFT barrier is only written when `irc_validation` completes.
+- **`PBE D3BJ def2-SVP` here is a cheap "make it run" first pass, not a production-accuracy setting.** Pure functional + double-ζ basis is the cheap corner on both axes. For results you intend to trust, use a range-separated hybrid (ωB97X) + dispersion + at least def2-TZVP (diffuse def2-SVPD/TZVPD for charged systems), optionally as a higher-accuracy second HL round (`hl_refine2`). See [DFT Method Selection](DFT-Method-Selection) and [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline).
 
 ## 5. Run it (detached)
 ```bash
@@ -108,4 +109,4 @@ python -c "import pickle; d=pickle.load(open('failed_rxns.pkl','rb')); print(len
 | apptainer build stalls at extraction | `APPTAINER_TMPDIR` on NFS | set it to node-local `/tmp` |
 | `ModuleNotFoundError: pandas/psutil` | missing from `environment.yml` | `pip install pandas psutil` |
 
-See also: [Lessons Learned](Lessons-Learned), [CRC Bring-up Retrospective](CRC-Bringup-Retrospective), [Timing Profile](Timing-Profile), [Project Objective](Project-Objective), [Onboarding: Claude Code](Onboarding-Claude-Code)
+See also: [Lessons Learned](Lessons-Learned), [CRC Bring-up Retrospective](CRC-Bringup-Retrospective), [Timing Profile](Timing-Profile), [DFT Method Selection](DFT-Method-Selection), [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline), [Project Objective](Project-Objective), [Onboarding: Claude Code](Onboarding-Claude-Code)

@@ -14,6 +14,8 @@ Catalog of all wiki pages, organized by category.
 
 ## Code
 - [Package Architecture](Package-Architecture) — Map of the `yarp/` package: subpackages, modules, responsibilities
+- [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline) — The EGAT→xTB→DFT ladder: what each level is trustworthy for, the intended/unintended gate, EGAT↔DFT discrepancy patterns, refinement/filter levers
+- [DFT Method Selection](DFT-Method-Selection) — Functional & basis-set guidance for `hl_refine` (ωB97X > PBE; def2 family; dispersion; diffuse for charged)
 - [Concerted vs Sequential Enumeration](Concerted-vs-Sequential-Enumeration) — The two product-enumeration modes and their bond semantics
 - [Lewis Structure Score](Lewis-Structure-Score) — Composite BEM viability score used in Lewis determination and product screening
 - [Documentation Build](Documentation-Build) — How the Sphinx/AutoAPI docs in `docs/` are generated
@@ -44,6 +46,7 @@ Catalog of all wiki pages, organized by category.
 - [Project Objective](Project-Objective) — North star: LLM runs the YARP workflow (on CRC when needed)
 - [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision) — From an agent that *runs* YARP to one that *drives discovery*; AI-drivable-software principles + autonomy ladder, grounded in the KHP task
 - [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) — Three proposed test cases for agentic YARP v3.0
+- [YARP Roadmap](YARP-Roadmap) — Known limitations + dev-team TODO (hl_refine resume, g-xTB/Gaussian integration) and the surfaced robustness gaps
 - [YARP 3.0 Tutorial](YARP-3.0-Tutorial) — Draft tutorial/manuscript summarizing the v3.0 workflow (early skeleton)
 
 ## Working notes
