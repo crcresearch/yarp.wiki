@@ -7,6 +7,16 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-24] ingest | Lead-dev insights on the EGAT→xTB→DFT pipeline
+- by: erm42 via claude-code
+- Ericka (YARP dev lead) supplied 8 points on the level-of-theory pipeline. Created three pages: [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline) (concept — what each level is trustworthy for), [DFT Method Selection](DFT-Method-Selection) (reference — functional/basis guidance), [YARP Roadmap](YARP-Roadmap) (project — known limits + dev TODO)
+- **Epistemic roles captured:** xTB barriers are NOT trusted (group convention) — xTB's value is decent TS *geometries* (DFT ts_opt initial guesses) + the GSM→ts_opt→IRC intended/unintended validity gate that EGAT lacks; EGAT always emits a barrier even with no valid TS; xTB is a "should we bother with DFT" check. YARP strictly forbids xTB-`unintended` reactions from ever reaching DFT (configurable-in-principle but not the primary use-case)
+- **EGAT↔DFT discrepancy record started:** group anecdote = EGAT poor on O–O bond breaking/forming (under-represented in [RGD1](RGD1-Dataset-2023)). Corroborated n=1 from [M5](Phase1-M5-CRC-DFT): the ~61 kcal/mol EGAT over-prediction (rxn 2107297, `O=CCO → C=COO`) is the O–O-bond-forming one; the accurate rxn (→ epoxide) has none. Logged as consistent-with, not confirmation
+- **DFT method guidance:** ωB97X (range-sep hybrid) > PBE (pure, cheap/poor); always dispersion (D3BJ), esp. bimolecular; def2 family — def2-SVP first pass, def2-TZVP min for reliable geometries, def2-SVPD/TZVPD (diffuse) for charged. Flagged that the wiki's PBE/def2-SVP examples (M5, First-Time-Guide) are the cheap "make it run" corner, not production accuracy
+- **Config levers** (verified against tutorials): multi-round HL refinement (`hl_refine`→`hl_refine2`, each seeded from prior geom; `3_refine_rxn_path/multi_modal_refinement` does PBE→PBE0) and `pre_characterize_filters {type: barrier, source: egat_rgd1, threshold: 80.0}` on `ll_path` to screen on EGAT before xTB (`2_init_rxn_path/with_egat_filters`)
+- **Roadmap TODOs (author-stated):** no way to resume at `hl_refine` from a completed-xTB pickle; integrating g-xTB (accuracy over GFN2-xTB) and Gaussian (Berny = group's gold-standard TS optimizer, blocked by closed-source/container difficulty). Consolidated with the already-known Mode 0 / scratch-walk / GSM-guard / w_rad gaps
+- Cross-linked into YARP-Overview, Package-Architecture, Project-Objective, RGD1, M5, First-Time-Guide; updated index + Home (Code: Pipeline; Project: Roadmap)
+
 ## [2026-07-20] update | Recorded emille35 CRC access + paths
 - by: erm42 via claude-code
 - Verified via live login on the `crcfe02` frontend (`crcfe01` was hanging on login): `emille35` is in group `bsavoie2-1` (Savoie) with two writable working dirs — `/temp180/bsavoie2/emille35` (VAST flash, preferred SCRATCH) and `/groups/bsavoie2/emille35` (NetApp NFS)
