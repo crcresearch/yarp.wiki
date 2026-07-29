@@ -22,7 +22,7 @@ The dev team wants to slot in additional/better back-ends (author-stated):
 
 ## Known robustness gaps (surfaced by this project)
 
-These are documented in detail elsewhere; collected here so the roadmap is complete. Most are the [AI-drivable-software](AI-Driven-Discovery-Vision) surface fixes. **Developer-ready, issue-formatted writeups of all six** (problem → reproduction → proposed solution → scope → testing) are drafted in [Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts) (drafts only — no GitHub issues filed).
+These are documented in detail elsewhere; collected here so the roadmap is complete. Most are the [AI-drivable-software](AI-Driven-Discovery-Vision) surface fixes. **Developer-ready, issue-formatted writeups of all eight** (problem → reproduction → proposed solution → scope → testing) are drafted in [Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts) (drafts only — no GitHub issues filed). Issues 1–6 came from the [KHP investigation](KHP-Fruitfly-Regression); 7–8 from the [product-blinders EGAT campaign](Phase2-ProductBlinders-EGAT-Batch-Failures).
 
 | Gap | Draft | Evidence | One-line |
 |---|---|---|---|
@@ -32,6 +32,8 @@ These are documented in detail elsewhere; collected here so the roadmap is compl
 | GSM `qm_calcs` churn floods shared scratch | [#4](Robustness-Gap-Issue-Drafts#issue-4--gsm-qm_calcs-writes-hundreds-of-thousands-of-tiny-files-into-shared-scratch) | [KHP](KHP-Fruitfly-Regression) | put per-image GSM files on node-local `/tmp` and clean them |
 | Result access needs tribal knowledge (two pickles, `terminated_normally` ≠ done) | [#5](Robustness-Gap-Issue-Drafts#issue-5--reading-results-requires-tribal-knowledge-two-pickles-ambiguous-states) | [Vision](AI-Driven-Discovery-Vision) | structured, machine-first status/results |
 | Lewis-score `w_rad` sign/magnitude discrepancy | [#6](Robustness-Gap-Issue-Drafts#issue-6--lewis-score-w_rad-radical-term-wrong-signmagnitude-vs-its-docstring) | [Lewis Structure Score](Lewis-Structure-Score) | code `+0.1` vs docstring `−0.01`; **on TODO — needs testing to decide direction before any change** |
+| `local`-scheduler jobs never reaped → orphaned processes | [#7](Robustness-Gap-Issue-Drafts#issue-7--local-scheduler-jobs-are-never-reaped-orphaned-processes) | [Product-Blinders EGAT Failures](Phase2-ProductBlinders-EGAT-Batch-Failures) | `LocalJobManager` discards the `Popen` handle; loop shutdown kills nothing → CRC orphan email |
+| EGAT container hangs on shared NFS `micromamba` lock | [#8](Robustness-Gap-Issue-Drafts#issue-8--egat-container-hangs-on-a-shared-nfs-lock-micromamba-run) | [Product-Blinders EGAT Failures](Phase2-ProductBlinders-EGAT-Batch-Failures) | `micromamba run` locks on NFS home → concurrent EGAT calls block; **root cause of the product-blinders collapse** |
 
 ## See also
 [Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts), [Reaction-Characterization Pipeline](Reaction-Characterization-Pipeline), [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision), [KHP Fruitfly Regression](KHP-Fruitfly-Regression), [Lessons Learned](Lessons-Learned), [Project Objective](Project-Objective)

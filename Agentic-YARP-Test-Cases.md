@@ -39,10 +39,12 @@ Given a starting reagent + experimentally observed major/minor products:
 
 Depends on functionality the author flags as **undocumented / in-development**: product blinders (tied to an in-progress manuscript), the `network` class (likely needing improvements), and the Cantera conversion (exists elsewhere, not yet in the YARP GitHub). The Cantera + kinetics direction connects to [YAKS](Woulfe-YAKS-2025); network path analysis connects to [glucose pyrolysis](Zhao-Glucose-Pyrolysis-2023).
 
+**First product-blinders runs executed (2026-07-29):** the enumeration itself works, but large batch campaigns fail to *finish* for infrastructure reasons, root-caused in [Product-Blinders EGAT Batch Failures](Phase2-ProductBlinders-EGAT-Batch-Failures) — an EGAT-container NFS-lock hang under concurrency, amplified by YARP's `local` scheduler not reaping child processes. Not a chemistry or blinder-logic problem.
+
 ## Common thread
 
 All three exercise the agent's ability to run YARP's EGAT→xTB→DFT pipeline at scale and then *reason over the results* to decide next actions (re-characterize, screen, or extend the network) — the defining capability of "agentic" YARP versus scripted YARP.
 
-These test cases are the concrete instances of the broader [Project Objective](Project-Objective) (LLM runs the workflow, on CRC when needed). Project 1 has a first run: [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot).
+These test cases are the concrete instances of the broader [Project Objective](Project-Objective) (LLM runs the workflow, on CRC when needed). Project 1 has a first run: [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot); Project 3 has its first runs + a root-caused failure analysis: [Product-Blinders EGAT Batch Failures](Phase2-ProductBlinders-EGAT-Batch-Failures).
 
-See also: [Project Objective](Project-Objective), [YARP Overview](YARP-Overview), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [RGD1 Dataset](RGD1-Dataset-2023), [YAKS](Woulfe-YAKS-2025), [Publications](Publications)
+See also: [Project Objective](Project-Objective), [YARP Overview](YARP-Overview), [YARP 3.0 Tutorial](YARP-3.0-Tutorial), [RGD1 Dataset](RGD1-Dataset-2023), [YAKS](Woulfe-YAKS-2025), [Publications](Publications), [Product-Blinders EGAT Batch Failures](Phase2-ProductBlinders-EGAT-Batch-Failures)

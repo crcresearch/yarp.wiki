@@ -41,6 +41,7 @@ Catalog of all wiki pages, organized by category.
 - [Phase 1 · M5 — Full-Stack DFT Run](Phase1-M5-CRC-DFT) — Complete EGAT→xTB→DFT on CRC; three-level barrier table for both reactions (validated)
 - [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot) — First batch characterization + agentic analysis; surfaced the unintended-discard + count-loss findings
 - [KHP Fruitfly Regression](KHP-Fruitfly-Regression) — Reproduce + root-cause YARP 3.0.1 cycle-1 failures (CREST crash, scratch-walk stall, GSM non-convergence); 15 "IRC failures" resolved as correct unintended-rejection; A/B vs v3.0.0 (Arm A filed, Arm B pending)
+- [Phase 2 · Product-Blinders EGAT Batch Failures](Phase2-ProductBlinders-EGAT-Batch-Failures) — Root-cause of product-blinders batch collapse (completion 99%→25%): EGAT container hangs on a shared NFS `micromamba` lock under concurrency, amplified by YARP `local` mode never reaping child processes (orphans)
 
 ## Project
 - [Project Objective](Project-Objective) — North star: LLM runs the YARP workflow (on CRC when needed)

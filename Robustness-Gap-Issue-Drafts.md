@@ -7,7 +7,7 @@ related: "[[YARP-Roadmap]]"
 
 # Robustness-Gap Issue Drafts
 
-Developer-ready writeups of the robustness gaps this project surfaced, drafted in a GitHub-issue shape so the dev team can file and act on them. **These are drafts, not filed issues** — no GitHub issue has been created. Each follows a fixed template: (1) problem overview, (2) reproduction, (3) proposed solution + justification, (4) expected code scope, (5) testing-suite expansion. Code line numbers are against `master` @ `99e9b9d` and may drift. Evidence lives in [KHP Fruitfly Regression](KHP-Fruitfly-Regression), [Lessons Learned](Lessons-Learned), [CRC Bring-up Retrospective](CRC-Bringup-Retrospective), and [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision); the summary table is in [YARP Roadmap](YARP-Roadmap).
+Developer-ready writeups of the robustness gaps this project surfaced, drafted in a GitHub-issue shape so the dev team can file and act on them. **These are drafts, not filed issues** — no GitHub issue has been created. Each follows a fixed template: (1) problem overview, (2) reproduction, (3) proposed solution + justification, (4) expected code scope, (5) testing-suite expansion. Code line numbers are against `master` @ `99e9b9d` and may drift. Evidence lives in [KHP Fruitfly Regression](KHP-Fruitfly-Regression), [Product-Blinders EGAT Batch Failures](Phase2-ProductBlinders-EGAT-Batch-Failures), [Lessons Learned](Lessons-Learned), [CRC Bring-up Retrospective](CRC-Bringup-Retrospective), and [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision); the summary table is in [YARP Roadmap](YARP-Roadmap). Issues 1–6 came from the KHP work; **Issues 7–8** were added from the product-blinders campaign.
 
 The repo has a live `pytest` suite under `test/` (e.g. `test/main_yarp/test_progress_yarp.py`, `test/yarpecule/lewis/test_bem_score.py`), so most proposals below can be covered by extending it; where only a live-cluster case study is practical, that is called out.
 
@@ -188,4 +188,48 @@ Tiny code change, but gated on a decision:
 
 ---
 
-See also: [YARP Roadmap](YARP-Roadmap), [KHP Fruitfly Regression](KHP-Fruitfly-Regression), [Lessons Learned](Lessons-Learned), [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision), [Lewis Structure Score](Lewis-Structure-Score), [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot)
+## Issue 7 — `local`-scheduler jobs are never reaped (orphaned processes)
+
+**Priority: high.** Surfaced by the [Product-Blinders EGAT batch failures](Phase2-ProductBlinders-EGAT-Batch-Failures); it is the amplifier that turns a single hung job into a cascading, cluster-visible failure, and produced a CRC orphaned-process notice (2026-07-22).
+
+### 1. Problem overview
+`LocalJobManager.submit` (`yarp/reaction/external/job_manager.py`) runs `subprocess.Popen(["bash", script])` and **returns only `str(process.pid)`** — the `Popen` handle is discarded, so nothing can later `.terminate()`/`.kill()`/`.wait()` it. There is **no kill/cleanup method** on `LocalJobManager` or `BaseJobManager`; `is_running` is just `psutil.pid_exists`. `run_yarp_loop.py`'s two exits — the `-d` runtime-cap timeout ("YARP total runtime reached. Shutting down.") and the `progress_yarp` non-zero-exit crash — **write a log line and exit without killing any running job**, and the loop does not even hold the PIDs. A launched job is `bash → apptainer → micromamba → python`, so even killing the tracked PID would leave the descendants. Result: any hung/timed-out job leaks its whole process tree as an **orphan** that keeps consuming node CPU/RAM (and, in the EGAT case, keeps holding a lock other jobs need).
+
+### 2. Reproduction
+Run a batch in `local` mode where one global task hangs (e.g. the EGAT container blocked on the mamba lock, Issue 8). When `yarp-loop` hits `-d`, observe the container's process tree still running after the loop exits; with cycles run sequentially in one SGE job, it runs through later cycles and commonly survives SGE teardown → CRC orphaned-process email.
+
+### 3. Proposed solution
+Launch local jobs in their own process group (`subprocess.Popen(..., start_new_session=True)`), retain the handle / track the PGID in the job state, and add a `kill(job_id)` that does `os.killpg(pgid, SIGTERM)` then `SIGKILL` after a grace period. Have `run_yarp_loop.py` (both the timeout and the crash paths) **kill all active local jobs before exiting**. This is the fault-isolation principle applied to process teardown, and the local-mode analogue of [Issue 1](Robustness-Gap-Issue-Drafts#issue-1--a-single-failed-qsub-submission-aborts-the-entire-run-mode-0).
+
+### 4. Expected scope
+Small: `job_manager.py` (`LocalJobManager` gains PGID tracking + `kill`), the loop shutdown/crash paths in `run_yarp_loop.py`, and wherever active-job IDs are held in `progress_yarp.py` state.
+
+### 5. Testing
+- **pytest:** monkeypatch `Popen`; assert `submit` retains a killable handle/PGID and that a `kill` terminates the whole group; assert the loop's timeout and crash paths invoke cleanup on all active jobs.
+- **CRC case study:** a `local`-mode run with one deliberately-hung global task; assert no user processes remain on the node after the loop exits.
+
+---
+
+## Issue 8 — EGAT container hangs on a shared NFS lock (`micromamba run`)
+
+**Priority: highest for product-blinders / any high-concurrency EGAT campaign.** This is the root cause of the [Product-Blinders EGAT batch failures](Phase2-ProductBlinders-EGAT-Batch-Failures) (2102/2104 failed EGAT tasks). It is a **container** bug, not in the YARP repo.
+
+### 1. Problem overview
+The EGAT container `%runscript` is `micromamba run -p /opt/egat-env python …`. `micromamba run` registers its process under a lock; the container's `MAMBA_ROOT_PREFIX=/opt/micromamba` is on the read-only SquashFS, so micromamba falls back to `~/.cache/mamba/proc` — the **host NFS home**, a single lock **shared across every concurrent EGAT container on every node**. Under batch concurrency the containers block (`Cannot lock '…/.cache/mamba/proc'` / "Waiting for other mamba process to finish") and **never reach inference**, so `yarp-loop` times out. Beam-independent (hangs before inference) and contention-gated (lock prevalence 45%→90%→99.8% across batch_01→02→04).
+
+### 2. Reproduction
+Launch many EGAT containers concurrently from the same `.sif` with a shared home. Inspect `SCRATCH/GLOBAL_egat.ml_predict/forward.err` — the mamba-lock messages, `forward.log` empty, `forward_out.csv` absent.
+
+### 3. Proposed solution
+Stop using `micromamba run` at container runtime — activate the env directly (`PATH=/opt/egat-env/bin:…`, `%runscript exec python …`), which removes the `proc` lock entirely. No-rebuild stopgap: launch with a private node-local mamba root, `apptainer run -e --env MAMBA_ROOT_PREFIX=/tmp/egat_mamba.$$ --bind /tmp:/tmp …`. While rebuilding, also add a CPU-thread cap (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`, `torch.set_num_threads`) so co-scheduled EGAT jobs don't oversubscribe the node once the lock is gone.
+
+### 4. Expected scope
+Container-only: `egat_container/egat.def` (`%environment` + `%runscript`); optionally how YARP's EGAT calculator composes the `apptainer run` line if the stopgap `--env` is preferred.
+
+### 5. Testing
+- **Concurrency case study:** N concurrent EGAT containers on one node; assert all produce `forward_out.csv` with no mamba-lock waits and bounded wall time.
+- **Self-test:** the container's existing `run_self_test.sh` run under `--bind /tmp` with a private `MAMBA_ROOT_PREFIX`, asserting no lock messages.
+
+---
+
+See also: [YARP Roadmap](YARP-Roadmap), [KHP Fruitfly Regression](KHP-Fruitfly-Regression), [Product-Blinders EGAT Batch Failures](Phase2-ProductBlinders-EGAT-Batch-Failures), [Lessons Learned](Lessons-Learned), [Vision: AI-Driven Discovery](AI-Driven-Discovery-Vision), [Lewis Structure Score](Lewis-Structure-Score), [Phase 2 · Project 1 Pilot](Phase2-Project1-Pilot)
