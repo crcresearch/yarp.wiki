@@ -7,6 +7,14 @@ up: "[[Home_yarp]]"
 
 Chronological record of wiki activity.
 
+## [2026-07-29] experiment | Product-blinders EGAT batch failures root-caused
+- by: erm42 via claude-code
+- Created [Phase 2 · Product-Blinders EGAT Batch Failures](Phase2-ProductBlinders-EGAT-Batch-Failures): root-caused why product-blinders (Project 3) batch runs under `authoritative/khp/product_blinders/egat_off` fail to finish. Completion collapses 98.6% (batch_01) → 25–49% (batch_02–07), overwhelmingly at the `yarp_loop` (EGAT) stage (pooled 01–07: 1744 completed / 2139 loop error / 37 init error); `mcs_bond_edit_distance` excluded per dev lead
+- **ROOT CAUSE (measured):** the EGAT container `%runscript` uses `micromamba run`, whose process lock falls back to NFS home `~/.cache/mamba/proc` (the container's `MAMBA_ROOT_PREFIX=/opt/micromamba` is read-only) → one lock shared across every concurrent EGAT container; under batch concurrency they block ("Waiting for other mamba process to finish") and never reach inference → `yarp-loop` hits its `-d 120` cap. Contention-gated control: lock prevalence 45%→90%→99.8% (batch_01/02/04), forward-output success 83%→59%→6%; 2102/2104 failed EGAT `forward.err` carry the signature
+- **AMPLIFIER:** `LocalJobManager` discards the `Popen` handle (PID-only, no kill) and `run_yarp_loop` timeout/crash exits kill nothing → hung EGAT trees leak as orphans still holding the lock → snowball + the CRC orphaned-process email (2026-07-22, d32cepyc191/240). Ruled out workload: beam width *inversely* correlates with failure (k1 582 > k20 464 loop errors); loop-error jobs average fewer reactions (694) than completed (770)
+- Filed two developer-ready drafts (**Issues 7–8**) in [Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts); added both to the [YARP Roadmap](YARP-Roadmap) gaps table (all-six→all-eight); linked Project 3 in [Agentic YARP Test Cases](Agentic-YARP-Test-Cases) + back-ref on [KHP Fruitfly Regression](KHP-Fruitfly-Regression) (same KHP system); index updated
+- Fixes proposed, **untested**: drop `micromamba run` / node-local `MAMBA_ROOT_PREFIX`; reap children in `local` mode (killpg on shutdown); cap container threads. Full report at `claude_workspace/investigation/EGAT_failure_report.md`. Data read-only — no `authoritative/` files modified
+
 ## [2026-07-24] synthesis | Robustness-gap issue drafts + tutorial-authority + w_rad status
 - by: erm42 via claude-code
 - Created [Robustness-Gap Issue Drafts](Robustness-Gap-Issue-Drafts): developer-ready, GitHub-issue-format writeups of the 6 identified robustness gaps (Mode 0 qsub abort; scratch re-walk preflight; unbounded GSM; GSM scratch churn; two-pickle tribal knowledge; Lewis w_rad). Each has problem → reproduction → proposed solution+justification → code scope → testing plan. **Drafts only — explicitly NOT filed as GitHub issues** (per user)
